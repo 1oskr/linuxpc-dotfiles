@@ -106,8 +106,9 @@ esta representación canónica.
 ### Perfil físico y NVIDIA verificados en P1-10
 
 La topología efectiva de tres monitores comprobada actualmente después de
-recargar Hyprland es `DP-1` a `0x0`, `DP-2` a `1920x0` y `HDMI-A-1` a `3840x0`,
-todos con escala 1. Sustituye la disposición anterior registrada durante
+recargar Hyprland es `DP-1` a `3000x500`, `DP-2` a `1080x500` y `HDMI-A-1` a `0x0`,
+todos con escala 1. `HDMI-A-1` usa `transform = 3`; los otros dos mantienen
+orientación normal. Sustituye la disposición anterior registrada durante
 P1-10. Su representación prevista pertenece a
 `.config/hypr/machines/linuxpc.lua`; la descripción de la arquitectura de
 escritorio está en [Arch Linux](05-arch-linux.md).

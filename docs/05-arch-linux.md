@@ -106,11 +106,11 @@ LinuxPC. `modules/monitors.lua` ya no existe.
 
 Topología comprobada después de `hyprctl reload`:
 
-| Salida | Monitor | Modo | Posición | Escala |
-|---|---|---|---|---:|
-| `DP-1` | Samsung LC24RG50 | 1920x1080@143.98 | `0x0` | 1 |
-| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | `1920x0` | 1 |
-| `HDMI-A-1` | Samsung S24F350 | 1920x1080@60 | `3840x0` | 1 |
+| Salida | Monitor | Modo | Posición | Escala | Transformación |
+|---|---|---|---|---:|---:|
+| `DP-1` | Samsung LC24RG50 | 1920x1080@143.98 | `3000x500` | 1 | 0 (normal) |
+| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | `1080x500` | 1 | 0 (normal) |
+| `HDMI-A-1` | Samsung S24F350 | 1920x1080@60 | `0x0` | 1 | 3 |
 
 ### Modelo de workspaces y ventanas
 
