@@ -104,12 +104,14 @@ Configuración específica del equipo:
 `hyprland.lua` carga este perfil, que concentra la topología física de
 LinuxPC. `modules/monitors.lua` ya no existe.
 
-Topología comprobada después de `hyprctl reload`:
+Topología efectiva comprobada con `hyprctl monitors`; la nueva posición de
+`DP-2` se aplicó mediante `hyprctl eval`. Queda pendiente verificar su aplicación
+desde el perfil después de recargar Hyprland:
 
 | Salida | Monitor | Modo | Posición | Escala | Transformación |
 |---|---|---|---|---:|---:|
 | `DP-1` | Samsung LC24RG50 | 1920x1080@143.98 | `3000x500` | 1 | 0 (normal) |
-| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | `1080x500` | 1 | 0 (normal) |
+| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | `1080x400` | 1 | 0 (normal) |
 | `HDMI-A-1` | Samsung S24F350 | 1920x1080@60 | `0x0` | 1 | 3 |
 
 ### Modelo de workspaces y ventanas
