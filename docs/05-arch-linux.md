@@ -179,13 +179,14 @@ del hardware LinuxPC.
 Las reglas de aplicaciones colocan actualmente:
 
 - VS Code (`com.microsoft.VSCode`) en workspace `1`;
-- Kitty en workspace `1`;
 - ChatGPT en workspace `2`;
 - Firefox en workspace `3`.
 
-Se comprobó en runtime la colocación efectiva de VS Code, Kitty, ChatGPT y
-Firefox, coincidiendo con los monitores asociados a esos workspaces. VS Code
-usó la clase real `com.microsoft.VSCode` después de cerrarlo y volver a abrirlo.
+Kitty no tiene una regla de workspace y está previsto que se abra en el
+workspace actual. Se comprobó en runtime la colocación efectiva de VS Code,
+ChatGPT y Firefox, coincidiendo con los monitores asociados a esos workspaces.
+VS Code usó la clase real `com.microsoft.VSCode` después de cerrarlo y volver a
+abrirlo.
 
 `ALT + TAB` y `ALT + SHIFT + TAB` conservan Snappy Switcher como selector visual
 y global complementario.

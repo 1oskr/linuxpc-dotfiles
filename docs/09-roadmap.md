@@ -337,9 +337,10 @@ Esta base no implica que los proyectos siguientes estén completados. Cada proye
   `2` al iniciar. `SUPER + 1..9` enfoca workspaces y `SUPER + SHIFT + 1..9`
   mueve y sigue la ventana activa. La navegación y el movimiento direccionales
   se mantienen con `SUPER` y `SUPER + SHIFT`. Las reglas actuales colocan VS
-  Code y Kitty en workspace `1`, ChatGPT en `2` y Firefox en `3`; se verificó
-  en runtime la colocación efectiva de las cuatro aplicaciones, incluido VS
-  Code con la clase `com.microsoft.VSCode`. Los grupos de ventanas se
+  Code en workspace `1`, ChatGPT en `2` y Firefox en `3`; Kitty no tiene una
+  regla de workspace y está prevista para abrirse en el workspace actual. Se
+  verificó en runtime la colocación efectiva de VS Code, ChatGPT y Firefox,
+  incluido VS Code con la clase `com.microsoft.VSCode`. Los grupos de ventanas se
   verificaron con tres ventanas: crear, deshacer, navegar, reordenar, extraer,
   bloquear y desbloquear funcionan; un grupo bloqueado impide reinsertar una
   ventana extraída hasta desbloquearlo. Snappy

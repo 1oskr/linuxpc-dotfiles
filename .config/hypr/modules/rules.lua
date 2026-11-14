@@ -15,13 +15,6 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        initial_class = "^kitty$",
-    },
-    workspace = "1",
-})
-
-hl.window_rule({
-    match = {
         initial_class = "^Chatgpt$",
     },
     workspace = "2",
