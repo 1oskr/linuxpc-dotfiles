@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+resolve_wordreference_class() {
+    local desktop name exec_line base
+    local -a matches=()
+
+    shopt -s nullglob
+    for desktop in "$HOME"/.local/share/applications/firefox.webapp-*.desktop; do
+        [[ -f "$desktop" ]] || continue
+        name="$(sed -n 's/^Name=//p' "$desktop" | head -n 1)"
+        exec_line="$(sed -n 's/^Exec=//p' "$desktop" | head -n 1)"
+        [[ "$name" == "WordReference" ]] || continue
+        [[ "$exec_line" == *"https://www.wordreference.com/"* ]] || continue
+
+        base="${desktop##*/}"
+        base="${base%.desktop}"
+        [[ "$base" =~ ^firefox\.webapp-[0-9a-f-]+$ ]] || continue
+        matches+=("$base")
+    done
+    shopt -u nullglob
+
+    (( ${#matches[@]} == 1 )) || return 1
+    printf '%s\n' "${matches[0]}"
+}
+
+if ! CLASS="$(resolve_wordreference_class)"; then
+    printf '%s\n' 'No se pudo resolver un único lanzador de WordReference' >&2
+    exit 1
+fi
+HIDDEN_WORKSPACE='special:wordreference'
+VISIBLE_WORKSPACE='3'
+
+window=$(hyprctl clients -j | jq -r --arg class "$CLASS" \
+    '.[] | select(.class == $class) | [.address, .workspace.name] | @tsv' | head -n 1)
+
+if [[ -z "$window" ]]; then
+    gtk-launch "$CLASS"
+    exit 0
+fi
+
+IFS=$'\t' read -r address workspace <<< "$window"
+
+if [[ "$workspace" == "$HIDDEN_WORKSPACE" ]]; then
+    target="$VISIBLE_WORKSPACE"
+else
+    target="$HIDDEN_WORKSPACE"
+fi
+
+hyprctl dispatch "hl.dsp.window.move({ workspace = \"$target\", follow = false, window = \"address:$address\" })"

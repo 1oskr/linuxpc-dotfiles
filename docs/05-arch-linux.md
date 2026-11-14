@@ -202,6 +202,39 @@ ventana extraída; desbloqueado, permite insertarla de nuevo.
 `hl.dsp.group.next()` también funcionó directamente.
 
 
+### WordReference
+
+WordReference está integrado como una aplicación web independiente de Firefox.
+La regla específica de Hyprland resuelve dinámicamente la identidad del lanzador
+de Firefox cuyo nombre es `WordReference` y cuya URL es
+`https://www.wordreference.com/`. Con el lanzador actual, la clase e
+`initialClass` corresponden a `firefox.webapp-7fb1beb5-3bb0-43ba-83d0-0baf22976878`.
+La abre flotante, centrada y con un tamaño inicial de `804 × 600` píxeles.
+El autostart y la regla utilizan el mismo resolver; su activación efectiva no se
+ha reconfirmado después de la modificación.
+
+`SUPER + D` ejecuta `.local/bin/wordreference-toggle`. Si WordReference está
+visible, el script la mueve a `special:wordreference` sin enfocar ese workspace;
+si está oculta, la devuelve al workspace `3` sin cerrar la aplicación ni perder
+su contenido. La ocultación y la recuperación fueron verificadas
+interactivamente. Si no existe ninguna ventana coincidente, resuelve el
+lanzador actual y lo abre mediante `gtk-launch`.
+
+La integración depende de Firefox, Hyprland, Bash, `jq` y `gtk-launch`. El
+lanzador `.desktop` es generado por Firefox y permanece en la configuración
+local del usuario. Su ejecución depende del perfil personal y de que exista un
+único lanzador que coincida con el nombre y la URL esperados. El script está
+enlazado individualmente desde `~/.local/bin/wordreference-toggle` al checkout;
+el lanzador y el perfil no forman parte de los dotfiles reproducibles. Existe un
+respaldo de la copia anterior en
+`~/.local/bin/wordreference-toggle-backup-20261030-154832`.
+
+Para usarla, se puede esperar al inicio automático o ejecutar `SUPER + D`. Para
+recuperarla después de ocultarla, se pulsa nuevamente `SUPER + D`. Si el
+lanzador deja de estar disponible, debe comprobarse la existencia del archivo
+`.desktop`, el perfil personal de Firefox y que no existan múltiples lanzadores
+de WordReference.
+
 ### Ciclo de vida de la sesión Hyprland
 
 En `hyprland.start`, Hyprland inicia `hyprland-session.target`; en

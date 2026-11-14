@@ -347,3 +347,10 @@ hl.bind(
     hl.dsp.window.move({ direction = "d" }),
     { description = "Mover ventana abajo" }
 )
+
+-- Mostrar u ocultar WordReference
+hl.bind(
+    "SUPER + D",
+    hl.dsp.exec_cmd("~/.local/bin/wordreference-toggle"),
+    { description = "Mostrar u ocultar WordReference" }
+)
