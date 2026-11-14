@@ -245,6 +245,16 @@ sincronizado bidireccionalmente con `gdrive:Ing Civil Matemática` mediante
 esté montado en lectura/escritura y aplica las protecciones de `rclone bisync`
 definidas en la unidad versionada.
 
+### Controles multimedia
+
+Sung no está instalado y no tiene integración activa con Hyprland. El checkout
+`~/Sung` permanece conservado fuera del repositorio. Los cuatro atajos
+multimedia de [`modules/binds.lua`](../.config/hypr/modules/binds.lua)
+seleccionan Firefox mediante `playerctl --player=firefox`: `XF86AudioPlay`
+(`play-pause`), `XF86AudioNext` (`next`), `XF86AudioPrev` (`previous`) y
+`XF86AudioStop` (`stop`). Su funcionamiento requiere una instancia MPRIS de
+Firefox en el bus de sesión.
+
 ### Waybar
 
 ```text
