@@ -413,6 +413,22 @@ Hyprshot para congelar la pantalla al iniciar la selección. Se comprobó
 manualmente que `SUPER + SHIFT + S` congela la imagen durante la selección.
 Las capturas de ventana y output mantienen su comportamiento actual, sin `-z`.
 
+#### OCR de región
+
+`SUPER + ALT + S` ejecuta `~/.local/bin/ocr-region`. `slurp` selecciona una
+región; `grim` entrega la imagen por tubería a Tesseract con los modelos
+`spa+eng`; el texto no vacío se copia con `wl-copy` para pegarlo con `CTRL + V`.
+La cancelación, los fallos de captura u OCR y los resultados vacíos no cambian
+el portapapeles. El procesamiento es local y no crea archivos temporales.
+Depende de `tesseract`, `tesseract-data-spa`, `tesseract-data-eng`, `grim`,
+`slurp`, `wl-clipboard` y `libnotify` para avisar de un error. El script del
+repositorio se despliega como enlace individual en `~/.local/bin/ocr-region`.
+Se verificaron la sintaxis, la carga de Hyprland, el registro único del atajo y
+el OCR de una imagen de prueba con texto en ambos idiomas. Con comandos
+simulados se verificó que cancelación, salida vacía y fallos conservan el
+portapapeles. La selección y el pegado reales mediante el atajo requieren
+prueba interactiva.
+
 #### Notificaciones
 
 Mako es el único daemon de notificaciones activo. Su timeout por defecto es de

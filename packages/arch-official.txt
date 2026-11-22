@@ -38,6 +38,7 @@ inetutils
 jq
 kitty
 less
+libnotify
 libreoffice-still
 libreoffice-still-es
 linux
@@ -76,6 +77,9 @@ snapper
 starship
 sudo
 systemd
+tesseract
+tesseract-data-eng
+tesseract-data-spa
 testdisk
 texlive-basic
 texlive-binextra

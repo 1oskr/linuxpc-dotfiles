@@ -254,6 +254,13 @@ hl.bind(
     { description = "Capturar y anotar región" }
 )
 
+-- Reconocer texto de una región
+hl.bind(
+    "SUPER + ALT + S",
+    hl.dsp.exec_cmd("$HOME/.local/bin/ocr-region"),
+    { description = "Copiar texto de región" }
+)
+
 -- Selector de wallpapers
 hl.bind(
     "SUPER + ALT + W",

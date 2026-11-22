@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set -o pipefail
+
+geometry="$(slurp)" || exit 0
+[[ -n "$geometry" ]] || exit 0
+
+text="$(grim -g "$geometry" - | tesseract stdin stdout -l spa+eng 2>/dev/null)" || {
+    notify-send "OCR" "No se pudo reconocer el texto"
+    exit 1
+}
+
+[[ -n "${text//[[:space:]]/}" ]] || exit 0
+printf '%s' "$text" | wl-copy --type 'text/plain;charset=utf-8'
