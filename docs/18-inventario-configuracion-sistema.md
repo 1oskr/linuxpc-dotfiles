@@ -143,7 +143,6 @@ documentada.
 | Unidades NVIDIA de suspensión | Sistema | Integración del paquete NVIDIA | Verificado en P1-10 |
 | `hyprland-session.target` | Usuario | Target versionado en `.config/systemd/user`, iniciado y detenido por Hyprland | P1-09 |
 | `matuwall.service` | Usuario | Unidad versionada, habilitada para `hyprland-session.target` | P1-09 |
-| `snappy-switcher.service` | Usuario | Override versionado; habilitado para `graphical-session.target` | P1-09 |
 | `waybar-hover.service` | Usuario | Unidad versionada; habilitada para `graphical-session.target` | P1-09 |
 | `rclone-gdrive.service` | Usuario | Unidad versionada; monta `gdrive:` en `~/GoogleDrive` durante `hyprland-session.target` | Configuración actual |
 | `rclone-carrera-bisync.service` | Usuario | Unidad versionada; sincronización bidireccional entre `/mnt/hdd/Carrera y Trabajo/Ing Civil Matemática` y `gdrive:Ing Civil Matemática` | Configuración actual |
@@ -154,6 +153,11 @@ documentada.
 | `redshift.service` | Usuario | Unidad de paquete existente y deshabilitada | P1-07 |
 | Sunshine | Usuario | Paquete AUR y servicio generado | P1-08 |
 | `lxpolkit`, Hyprsunset, Hyprpaper y los dos `wl-paste` | Sesión Hyprland | `.config/hypr/modules/autostart.lua` | P1-09 |
+
+`snappy-switcher.service` ya no forma parte del estado actual: systemd de usuario
+informa `LoadState=not-found` y `ActiveState=inactive`; el override versionado y
+su directorio activo fueron retirados. La habilitación y las pruebas de P1-09
+que figuran más abajo son evidencia histórica anterior al retiro.
 
 ### Configuración externa al repositorio
 
@@ -217,7 +221,9 @@ declarada. Deben actualizarse o retirarse cuando cambie el sistema.
 
 ### Actualización P1-09 — 9 de agosto de 2026
 
-La siguiente actualización no reemplaza la auditoría histórica del 29 de julio.
+Este registro histórico no reemplaza la auditoría del 29 de julio. Snappy
+Switcher fue retirado posteriormente; las observaciones siguientes describen
+la sesión de esa fecha.
 Se verificó que Hyprland inicia y detiene `hyprland-session.target`, que a su
 vez queda ligado a `graphical-session.target`. Matuwall es una unidad de
 usuario habilitada para el target de Hyprland; Waybar Hover y Snappy Switcher

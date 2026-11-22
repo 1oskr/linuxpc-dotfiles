@@ -307,6 +307,9 @@ Esta base no implica que los proyectos siguientes estén completados. Cada proye
   Matuwall, Waybar Hover y Snappy Switcher quedaron ligados a targets systemd,
   los procesos directos de Hyprland tienen responsabilidad conocida y las
   pruebas de inicio y logout no dejaron procesos residuales.
+- **Nota histórica:** Snappy Switcher fue retirado posteriormente; este
+  resultado conserva la verificación realizada durante P1-09 y no describe la
+  sesión actual.
 - **Prioridad:** P1
 - **Prerequisitos:** baseline de servicios y dependencias del escritorio inventariadas.
 - **Dependencias:** P1-03 y P1-07.

@@ -175,16 +175,22 @@ hl.bind(
     { description = "Abrir aplicaciones" }
 )
 
+hl.bind(
+    "SUPER + TAB",
+    hl.dsp.exec_cmd("rofi -show window"),
+    { description = "Seleccionar ventana" }
+)
+
 
 hl.bind(
     "ALT + TAB",
-    hl.dsp.exec_cmd("snappy-switcher next --mod alt"),
+    hl.dsp.window.cycle_next(),
     { description = "Ventana siguiente" }
 )
 
 hl.bind(
     "ALT + SHIFT + TAB",
-    hl.dsp.exec_cmd("snappy-switcher prev --mod alt"),
+    hl.dsp.window.cycle_next({ next = false }),
     { description = "Ventana anterior" }
 )
 

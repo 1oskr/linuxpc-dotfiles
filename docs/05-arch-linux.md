@@ -199,8 +199,13 @@ ChatGPT y Firefox, coincidiendo con los monitores asociados a esos workspaces.
 VS Code usó la clase real `com.microsoft.VSCode` después de cerrarlo y volver a
 abrirlo.
 
-`ALT + TAB` y `ALT + SHIFT + TAB` conservan Snappy Switcher como selector visual
-y global complementario.
+`ALT + TAB` enfoca la siguiente ventana mediante
+`hl.dsp.window.cycle_next()`; `ALT + SHIFT + TAB` enfoca la anterior con
+`hl.dsp.window.cycle_next({ next = false })`. Ambas acciones se probaron entre
+dos ventanas independientes y se restauró el foco original. `SUPER + TAB` abre
+el modo `window` de Rofi como selector visual; este modo permite seleccionar
+ventanas de otros workspaces. La selección entre workspaces sigue pendiente de
+prueba interactiva.
 
 Los atajos de grupos de ventanas están cargados: `SUPER + F1` alterna el grupo,
 `SUPER + ALT + LEFT/RIGHT` cambia de pestaña, sus variantes con `SHIFT`
@@ -269,10 +274,15 @@ En `hyprland.start`, Hyprland inicia `hyprland-session.target`; en
 
 Matuwall es gestionado por `matuwall.service`, que pertenece a
 `hyprland-session.target` y se detiene limpiamente mediante `matuwall --quit`.
-`waybar-hover.service` y `snappy-switcher.service` pertenecen a
-`graphical-session.target`. `xdg-desktop-portal-hyprland.service` es una unidad
+`waybar-hover.service` pertenece a `graphical-session.target`.
+`xdg-desktop-portal-hyprland.service` es una unidad
 proporcionada por el paquete y también pertenece a ese target; no se declara
 que este la inicie directamente.
+
+Snappy Switcher ya no está instalado ni activo: Pacman no encuentra sus paquetes
+`snappy-switcher` y `snappy-switcher-debug`, y systemd de usuario informa
+`LoadState=not-found` y `ActiveState=inactive` para su servicio. Las
+verificaciones de P1-09 describen el estado histórico anterior a su retiro.
 
 `lxpolkit`, `hyprsunset`, `hyprpaper` y los dos procesos `wl-paste` permanecen
 como procesos iniciados directamente por Hyprland. En la validación final de
@@ -283,7 +293,7 @@ Tras desplegar las unidades versionadas, su habilitación se reconstruye con:
 ```bash
 systemctl --user daemon-reload
 systemctl --user enable matuwall.service
-systemctl --user enable waybar-hover.service snappy-switcher.service
+systemctl --user enable waybar-hover.service
 ```
 
 Los enlaces creados en `*.target.wants/` por `enable` son estado generado y no
@@ -669,12 +679,6 @@ temperaturas de 3000 K, 3500 K, 4000 K, 4500 K y 5000 K mediante Rofi. El
 selector comprueba que Hyprsunset esté ejecutándose y aplica el cambio mediante
 `hyprctl hyprsunset`. El selector, sus temperaturas y la reversión mediante
 `Apagado` se comprobaron visualmente.
-
-### Snappy Switcher
-
-```text
-~/.config/snappy-switcher/config.ini
-```
 
 ### Starship
 

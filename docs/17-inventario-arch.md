@@ -60,7 +60,7 @@ La consulta utilizada para preparar el inventario registró:
 Estas cantidades son evidencia temporal, no objetivos que una reconstrucción
 deba reproducir exactamente.
 
-## Clasificación de los 117 paquetes explícitos
+## Clasificación actual de los 117 paquetes explícitos observados en P1-03
 
 Todos los paquetes que Pacman marcaba como explícitos durante la auditoría
 quedan clasificados una sola vez:
@@ -74,7 +74,7 @@ quedan clasificados una sola vez:
 `nvidia-open`, `nvidia-settings`,
 `nvidia-utils`, `openssh`, `orchis-theme`, `os-prober`,
 `papirus-icon-theme`, `pipewire`, `pipewire-pulse`, `qt5-wayland`,
-`qt6-wayland`, `rofi`, `satty`, `snap-pac`, `snapper`, `snappy-switcher`,
+`qt6-wayland`, `rofi`, `satty`, `snap-pac`, `snapper`,
 `starship`, `sudo`, `sunshine-bin`, `ttf-meslo-nerd`, `waybar`,
 `wireplumber`, `wl-clipboard`, `xdg-desktop-portal-hyprland`, `yay`, `yazi`
 y `zsh`.
@@ -103,11 +103,17 @@ y `zsh`.
 ### Excluidos del estado previsto
 
 `yay-debug` queda excluido porque solo aporta símbolos de depuración y no existe
-una decisión que justifique conservarlo. Su clasificación no autoriza a
-eliminarlo del sistema.
+una decisión que justifique conservarlo. `snappy-switcher` también queda
+excluido: sus atajos fueron sustituidos por Hyprland y Rofi, y el paquete ya no
+está instalado. Durante P1-03 se había clasificado como requerido; esa decisión
+histórica quedó superada. Esta clasificación no ejecuta cambios en el sistema.
 
-La clasificación suma los 117 explícitos observados: 49 requeridos, 50
-opcionales aceptados, 17 pendientes y 1 excluido.
+La clasificación de los 117 explícitos observados en P1-03 suma ahora 48
+requeridos, 50 opcionales aceptados, 17 pendientes y 2 excluidos. Las cifras de
+la observación original se conservan arriba como evidencia histórica.
+
+La brecha declarativa quedó resuelta: [`packages/arch-aur.txt`](../packages/arch-aur.txt)
+ya no incluye `snappy-switcher`; el paquete fue retirado del manifiesto.
 
 ## Dependencias directas promovidas al estado previsto
 
@@ -150,7 +156,7 @@ modifica la razón registrada actualmente por Pacman.
 | `ttf-jetbrains-mono-nerd`, `mesa-utils` | Pacman | Entorno gráfico | Fuente alternativa y diagnóstico gráfico | Opcional aceptado | Escritorio | `pacman -Q` |
 | `hyprland`, `hyprcursor`, `hypridle`, `hyprlock`, `hyprpaper`, `hyprpicker`, `hyprshot`, `hyprsunset`, `waybar`, `rofi`, `lxsession`, `mako` | Pacman | Hyprland y sesión | Compositor, bloqueo e inactividad, fondos, captura y congelamiento de selección, barra, lanzador, notificaciones y agente PolicyKit usado | Requerido | `.config/hypr/`, `.config/mako/`, `.config/waybar/` y `cursor-selector` | `pacman -Q`, `command -v` y prueba funcional |
 | `cliphist`, `wl-clipboard`, `grim`, `slurp`, `satty`, `jq` | Pacman | Hyprland y sesión | Portapapeles, capturas y scripts activos | Requerido | Dotfiles y `.local/bin/` | `pacman -Q`, `command -v` y prueba funcional |
-| `matuwall`, `snappy-switcher` | AUR/Yay | Hyprland y sesión | Selector de wallpapers y selector de ventanas configurados | Requerido | Autostart, binds y systemd de usuario | `pacman -Q`, `command -v` |
+| `matuwall` | AUR/Yay | Hyprland y sesión | Selector de wallpapers configurado | Requerido | `matuwall.service` | `pacman -Q`, `command -v` |
 | `volantes-cursors-git`, `bibata-cursor-theme-bin` | AUR/Yay | Temas de cursor | Temas XCursor Volantes y Bibata ofrecidos por `cursor-selector` | Requerido | `/usr/share/icons` y `cursor-selector` | `pacman -Q` e inspección de rutas |
 | `kitty`, `zsh`, `starship`, `eza`, `bat`, `btop`, `fastfetch`, `yazi` | Pacman | Terminal y shell | Flujo principal declarado en dotfiles | Requerido | `.zshrc` y `.config/` | `pacman -Q` y `command -v` |
 | `chafa`, `fd`, `fzf`, `less`, `nano`, `neovim`, `ripgrep`, `tree`, `zoxide` | Pacman | Terminal y shell | Navegación, búsqueda, edición y utilidades auxiliares | Opcional aceptado | Terminal y Yazi | `pacman -Q` y `command -v` |
@@ -187,7 +193,7 @@ activo:
 | `hyprpaper` | Motor de wallpaper actual | Sí |
 | `hyprsunset` | Temperatura de color declarada actualmente | Sí, sujeto a P1-07 |
 | `matuwall` | Selector y daemon de wallpapers | Sí |
-| `snappy-switcher` | Selector de ventanas | Sí |
+| `snappy-switcher` | Selector anterior; retirado | No; paquete ausente en Pacman |
 | `openssh` | Acceso administrativo remoto | Sí |
 | `hypridle`, `hyprlock` | Inactividad y bloqueo de la sesión Hyprland | Sí |
 | `mako` | Único daemon de notificaciones activo | Sí |
