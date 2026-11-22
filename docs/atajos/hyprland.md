@@ -80,15 +80,18 @@ Los workspaces `1`, `2` y `3` tienen reglas de monitor en
 combinaciones siguientes se generan en un bucle Lua para los nueve workspaces.
 `SUPER + A` y `SUPER + D` usan el selector relativo `r`: buscan el workspace
 anterior o siguiente en el monitor actual, incluso si está vacío o aún no
-existe. Así, la navegación de cada monitor es independiente de los demás.
+existe. Así, la navegación de cada monitor es independiente de los demás; no
+recorre los monitores físicamente ni se limita a los workspaces `1..9`. Oscar
+comprobó la navegación local, incluidos workspaces vacíos, en los tres
+monitores después de aplicar la nueva distribución.
 
 | Atajo | Función | Acción | Estado | Observaciones |
 |---|---|---|---|---|
-| `SUPER + A` | Workspace anterior | `hl.dsp.focus({ workspace = "r-1" })` | Probado interactivamente | Navegación relativa en el monitor actual. |
-| `SUPER + D` | Workspace siguiente | `hl.dsp.focus({ workspace = "r+1" })` | Probado interactivamente | Navegación relativa en el monitor actual; ya no alterna WordReference. |
-| `SUPER + 1` | Ir al workspace 1 | `hl.dsp.focus({ workspace = 1 })` | Registrado; acción identificada; pendiente | El workspace 1 está asociado a `DP-1`. |
-| `SUPER + 2` | Ir al workspace 2 | `hl.dsp.focus({ workspace = 2 })` | Registrado; acción identificada; pendiente | El workspace 2 está asociado a `DP-2`. |
-| `SUPER + 3` | Ir al workspace 3 | `hl.dsp.focus({ workspace = 3 })` | Registrado; acción identificada; pendiente | El workspace 3 está asociado a `HDMI-A-1`. |
+| `SUPER + A` | Workspace anterior | `hl.dsp.focus({ workspace = "r-1" })` | Probado interactivamente tras la reasignación | Navegación relativa en el monitor actual. |
+| `SUPER + D` | Workspace siguiente | `hl.dsp.focus({ workspace = "r+1" })` | Probado interactivamente tras la reasignación | Navegación relativa en el monitor actual; ya no alterna WordReference. |
+| `SUPER + 1` | Ir al workspace 1 | `hl.dsp.focus({ workspace = 1 })` | Probado interactivamente | El workspace 1 está asociado a `HDMI-A-1`. |
+| `SUPER + 2` | Ir al workspace 2 | `hl.dsp.focus({ workspace = 2 })` | Probado interactivamente | El workspace 2 está asociado a `DP-2`. |
+| `SUPER + 3` | Ir al workspace 3 | `hl.dsp.focus({ workspace = 3 })` | Probado interactivamente | El workspace 3 está asociado a `DP-1`. |
 | `SUPER + 4` | Ir al workspace 4 | `hl.dsp.focus({ workspace = 4 })` | Registrado; acción identificada; pendiente | Sin regla de monitor declarada. |
 | `SUPER + 5` | Ir al workspace 5 | `hl.dsp.focus({ workspace = 5 })` | Registrado; acción identificada; pendiente | Sin regla de monitor declarada. |
 | `SUPER + 6` | Ir al workspace 6 | `hl.dsp.focus({ workspace = 6 })` | Registrado; acción identificada; pendiente | Sin regla de monitor declarada. |

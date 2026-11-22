@@ -148,13 +148,15 @@ siguiente inicio o recarga.
 
 Los tres workspaces principales están asociados a la topología física:
 
-- workspace `1` → `DP-1`;
+- workspace `1` → `HDMI-A-1`;
 - workspace `2` → `DP-2`;
-- workspace `3` → `HDMI-A-1`.
+- workspace `3` → `DP-1`.
 
 `modules/workspaces.lua` declara estas reglas y, al iniciar Hyprland, enfoca el
-workspace `2`. El estado se verificó con `hyprctl workspacerules` y
-`hyprctl monitors`.
+workspace `2`. `hyprctl workspacerules -j` y `hyprctl workspaces -j` confirmaron
+la distribución declarada y efectiva. Oscar comprobó que el workspace `2`
+continúa siendo el inicial y que `SUPER + 1/2/3` accede a los monitores
+correspondientes.
 
 `SUPER + 1..9` enfoca directamente el workspace indicado y `SUPER + SHIFT +
 1..9` mueve la ventana activa al workspace indicado y la sigue.
@@ -163,9 +165,10 @@ workspace `2`. El estado se verificó con `hyprctl workspacerules` y
 `hl.dsp.focus({ workspace = "r-1" })`; `SUPER + D` enfoca el siguiente con
 `hl.dsp.focus({ workspace = "r+1" })`. El selector relativo `r` busca en el
 monitor actual, incluidos workspaces vacíos o aún inexistentes: cada monitor
-puede navegar su propia secuencia de workspaces sin cambiar la del otro.
-La configuración pasó `hyprland --verify-config`; ambos atajos se probaron
-interactivamente y funcionan correctamente con workspaces dinámicos.
+puede navegar su propia secuencia de workspaces sin cambiar la del otro. Esta
+navegación no sigue el orden físico de los monitores ni se limita a los
+workspaces `1..9`. Oscar comprobó ambos atajos en los tres monitores, incluida
+la navegación hacia workspaces vacíos, tras aplicar la nueva distribución.
 
 La navegación direccional usa `SUPER + LEFT/RIGHT/UP/DOWN` para enfocar la
 ventana en esa dirección. `SUPER + SHIFT + LEFT/RIGHT/UP/DOWN` mueve o reordena
