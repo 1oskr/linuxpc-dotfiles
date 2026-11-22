@@ -224,6 +224,12 @@ desde el checkout enlazado. El procedimiento no se ha aplicado todavía.
 Después del despliegue, los usos son `theme-set light`, `theme-set dark`,
 `theme-toggle` y `theme-selector`.
 
+**Registro histórico:** `wordreference-toggle` se desplegaba como enlace
+individual y dependía de la webapp local de Firefox, `hyprctl`, `jq` y
+`gtk-launch`. La integración especial se retiró: ya no hay script ni enlace
+activo, regla o autostart específico de Hyprland. El lanzador de Firefox y el
+perfil de la webapp permanecen fuera de los dotfiles reproducibles.
+
 La integración implementada cubre GTK 3, GTK 4, las claves GSettings
 `org.gnome.desktop.interface color-scheme` y `gtk-theme`, Kitty, Rofi, Mako,
 Starship y los colores del groupbar de Hyprland.

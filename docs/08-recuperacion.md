@@ -225,6 +225,11 @@ mv ~/.config/hypr ~/.config/hypr.backup
 ln -s ~/linuxpc-dotfiles/.config/hypr ~/.config/hypr
 ```
 
+**Registro histórico:** la migración de WordReference conservó el respaldo
+`~/.local/bin/wordreference-toggle-backup-20261030-154832` en esta máquina.
+El script y su enlace activo fueron retirados; no forman parte del despliegue
+actual. La webapp de Firefox permanece disponible por su lanzador propio.
+
 ## Recuperación ante errores en `/etc/fstab`
 
 ### Verificar sintaxis
