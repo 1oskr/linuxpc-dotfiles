@@ -29,7 +29,7 @@ hl.config({
     general = {
         border_size = 0,
         gaps_in = 4,
-        gaps_out = 2,
+        gaps_out = 8,
 
         ["col.active_border"] = {
             colors = {
@@ -129,13 +129,4 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.5,
     animation = "slide top",
-})
-
-hl.layer_rule({
-    match = {
-        namespace = "nwg-dock",
-    },
-    blur = true,
-    ignore_alpha = 0.2,
-    animation = "slide bottom",
 })

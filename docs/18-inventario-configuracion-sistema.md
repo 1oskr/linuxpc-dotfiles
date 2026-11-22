@@ -109,7 +109,8 @@ La topología efectiva de tres monitores, comprobada con `hyprctl monitors`, es
 `DP-1` a `3000x500`, `DP-2` a `1080x400` y `HDMI-A-1` a `0x0`. La nueva posición
 de `DP-2` se aplicó mediante `hyprctl eval`; queda pendiente comprobar su
 aplicación desde el perfil después de recargar Hyprland.
-Todos tienen escala 1. `HDMI-A-1` usa `transform = 3`; los otros dos mantienen
+Todos tienen escala 1. El perfil actual declara `transform = 1` para
+`HDMI-A-1`; el registro anterior tenía `transform = 3`. Los otros dos mantienen
 orientación normal. Sustituye la disposición anterior registrada durante
 P1-10. Su representación prevista pertenece a
 `.config/hypr/machines/linuxpc.lua`; la descripción de la arquitectura de
