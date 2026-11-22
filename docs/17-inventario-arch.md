@@ -156,7 +156,7 @@ fue retirada; ya no justifica una dependencia directa en este inventario.
 | `networkmanager` | Pacman | Red | Conectividad principal de Arch | Requerido | Sistema | `pacman -Q networkmanager` |
 | `inetutils`, `wget` | Pacman | Red | Diagnóstico y transferencias manuales | Opcional aceptado | Operación y recuperación | `pacman -Q` y `command -v` |
 | `pipewire`, `pipewire-pulse`, `wireplumber`, `playerctl` | Pacman | Audio y multimedia | Audio de sesión y atajos multimedia | Requerido | Hyprland y sesión | `pacman -Q` y `command -v` |
-| `pavucontrol`, `vlc` | Pacman | Audio y multimedia | Control y reproducción multimedia | Opcional aceptado | Uso personal | `pacman -Q` |
+| `pavucontrol`, `vlc`, `vlc-plugin-ffmpeg` | Pacman | Audio y multimedia | Control y reproducción multimedia; el plugin aporta códecs y demux FFmpeg a VLC | Opcional aceptado | Uso personal; VLC es el abridor de vídeos de Yazi | `pacman -Qn vlc-plugin-ffmpeg` y `pacman -Q` |
 | `qt5-wayland`, `qt6-wayland`, `xdg-desktop-portal-hyprland` | Pacman | Entorno gráfico | Compatibilidad Wayland y portal del escritorio | Requerido | Aplicaciones gráficas y Hyprland | `pacman -Q` |
 | `orchis-theme`, `papirus-icon-theme`, `ttf-meslo-nerd` | Pacman | Entorno gráfico | Recursos referenciados por GTK, Kitty y el escritorio | Requerido | Dotfiles gráficos | `pacman -Q` e inspección de rutas |
 | `ttf-jetbrains-mono-nerd`, `mesa-utils` | Pacman | Entorno gráfico | Fuente alternativa y diagnóstico gráfico | Opcional aceptado | Escritorio | `pacman -Q` |

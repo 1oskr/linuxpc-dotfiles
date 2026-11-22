@@ -96,6 +96,7 @@ unarchiver
 unzip
 util-linux
 vlc
+vlc-plugin-ffmpeg
 waybar
 wf-recorder
 wget
