@@ -225,6 +225,30 @@ mv ~/.config/hypr ~/.config/hypr.backup
 ln -s ~/linuxpc-dotfiles/.config/hypr ~/.config/hypr
 ```
 
+### Restaurar scripts individuales
+
+El script de grabación se despliega mediante un enlace individual, preservando
+una copia independiente del contenido local, incluso si el archivo activo ya es
+un enlace simbólico:
+
+```bash
+repo="$HOME/linuxpc-dotfiles/.local/bin"
+for file in screen-record-toggle; do
+    backup="$HOME/.local/bin/$file-backup-$(date +%Y%m%d-%H%M%S)"
+    test ! -e "$backup"
+    test ! -L "$backup"
+    test -f "$HOME/.local/bin/$file"
+    cp --dereference --preserve=mode,timestamps "$HOME/.local/bin/$file" "$backup"
+    cmp -s "$HOME/.local/bin/$file" "$backup"
+    rm "$HOME/.local/bin/$file"
+    ln -s "$repo/$file" "$HOME/.local/bin/$file"
+done
+```
+
+Para revertir el script, se retira únicamente su enlace y se restaura el
+respaldo correspondiente con `cp -a`. Los respaldos locales no deben
+considerarse disponibles durante una recuperación en otra instalación.
+
 **Registro histórico:** la migración de WordReference conservó el respaldo
 `~/.local/bin/wordreference-toggle-backup-20261030-154832` en esta máquina.
 El script y su enlace activo fueron retirados; no forman parte del despliegue

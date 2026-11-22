@@ -266,6 +266,25 @@ recuperarla después de ocultarla. Si la webapp deja de estar disponible, debe
 comprobarse la existencia del archivo `.desktop`, el perfil personal de Firefox
 y que no existan múltiples lanzadores de WordReference.
 
+### Grabación de pantalla
+
+`SUPER + ALT + G` ejecuta `.local/bin/screen-record-toggle`. El script solicita
+una región mediante `slurp`, inicia `wf-recorder` y utiliza el mismo atajo para
+enviar la señal de detención a la grabación que identifica como propia. Captura
+el audio del sistema desde el monitor del sink predeterminado, resuelto con
+`pactl get-default-sink`; no captura el micrófono. Los archivos se guardan en
+`$(xdg-user-dir VIDEOS)/Screen Recordings`, con fallback a
+`~/Videos/Screen Recordings`. El estado temporal se conserva en
+`${XDG_RUNTIME_DIR:-/tmp}/linuxpc-screen-record`, con bloqueo mediante `flock`.
+
+Las dependencias directas son Bash, `slurp`, `wf-recorder`, FFmpeg,
+`pactl` (`pipewire-pulse`), `xdg-user-dirs`, `util-linux` y `libnotify`. El
+script está enlazado individualmente desde
+`~/.local/bin/screen-record-toggle` al repositorio.
+El inicio, la detención y la captura de audio del sistema se probaron
+interactivamente. La cancelación de la selección continúa pendiente de prueba.
+
+
 ### Ciclo de vida de la sesión Hyprland
 
 En `hyprland.start`, Hyprland inicia `hyprland-session.target`; en

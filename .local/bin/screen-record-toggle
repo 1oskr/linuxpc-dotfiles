@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+runtime_root="${XDG_RUNTIME_DIR:-/tmp}"
+state_dir="$runtime_root/linuxpc-screen-record"
+lock_file="$state_dir/lock"
+pid_file="$state_dir/pid"
+output_file="$state_dir/output"
+video_dir="$(xdg-user-dir VIDEOS 2>/dev/null || true)"
+[[ -n "$video_dir" ]] || video_dir="$HOME/Videos"
+recording_dir="$video_dir/Screen Recordings"
+wf_recorder_bin="$(readlink -f "$(command -v wf-recorder)")"
+
+mkdir -p "$state_dir"
+chmod 700 "$state_dir"
+
+exec 9>"$lock_file"
+flock -n 9 || exit 0
+
+notify() {
+	local title="$1"
+	local body="$2"
+
+	notify-send "$title" "$body" >/dev/null 2>&1 || true
+}
+
+clear_state() {
+	rm -f "$pid_file" "$output_file"
+}
+
+read_pid() {
+	local pid
+
+	[[ -r "$pid_file" ]] || return 1
+	read -r pid < "$pid_file" || return 1
+	[[ "$pid" =~ ^[0-9]+$ ]] || return 1
+
+	printf '%s\n' "$pid"
+}
+
+process_has_argument() {
+	local pid="$1"
+	local expected="$2"
+	local argument
+
+	while IFS= read -r -d '' argument; do
+		[[ "$argument" == "$expected" ]] && return 0
+	done < "/proc/$pid/cmdline"
+
+	return 1
+}
+
+is_owned_recording() {
+	local pid="$1"
+	local process_state
+	local process_exe
+	local output
+
+	[[ -d "/proc/$pid" ]] || return 1
+	kill -0 "$pid" 2>/dev/null || return 1
+
+	process_state="$(ps -p "$pid" -o stat= 2>/dev/null || true)"
+	[[ "$process_state" != *Z* ]] || return 1
+
+	process_exe="$(readlink -f "/proc/$pid/exe" 2>/dev/null || true)"
+	[[ "$process_exe" == "$wf_recorder_bin" ]] || return 1
+
+	[[ -r "$output_file" ]] || return 1
+	read -r output < "$output_file" || return 1
+	[[ -n "$output" ]] || return 1
+	process_has_argument "$pid" "$output"
+}
+
+stop_recording() {
+	local pid="$1"
+	local output
+	local attempt
+
+	read -r output < "$output_file"
+	kill -INT "$pid"
+
+	for attempt in {1..50}; do
+		if ! is_owned_recording "$pid"; then
+			clear_state
+			notify "Grabación guardada" "$output"
+			return 0
+		fi
+		sleep 0.1
+	done
+
+	notify "Grabación" "No terminó todavía: $output"
+	return 1
+}
+
+if pid="$(read_pid 2>/dev/null)"; then
+	if is_owned_recording "$pid"; then
+		stop_recording "$pid"
+		exit $?
+	fi
+
+	clear_state
+fi
+
+if ! geometry="$(slurp)" || [[ -z "$geometry" ]]; then
+	exit 0
+fi
+
+mkdir -p "$recording_dir"
+output="$recording_dir/screen-record-$(date +%Y-%m-%d_%H-%M-%S).mp4"
+
+wf-recorder --audio="$(pactl get-default-sink).monitor" -g "$geometry" -f "$output" 9>&- >/dev/null 2>&1 &
+pid=$!
+
+printf '%s\n' "$output" > "$output_file"
+
+recording_started=0
+for attempt in {1..20}; do
+    if is_owned_recording "$pid"; then
+        recording_started=1
+        break
+    fi
+    sleep 0.05
+done
+
+if (( recording_started == 0 )); then
+	clear_state
+	rm -f "$output"
+	notify "Grabación" "No se pudo iniciar la grabación"
+	exit 1
+fi
+
+printf '%s\n' "$pid" > "$pid_file"
+notify "Grabación iniciada" "$output"

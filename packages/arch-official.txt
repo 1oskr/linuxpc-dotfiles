@@ -97,11 +97,13 @@ unzip
 util-linux
 vlc
 waybar
+wf-recorder
 wget
 wimlib
 wireplumber
 wl-clipboard
 xdg-desktop-portal-hyprland
+xdg-user-dirs
 yazi
 zathura
 zathura-pdf-mupdf

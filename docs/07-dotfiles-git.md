@@ -224,6 +224,28 @@ desde el checkout enlazado. El procedimiento no se ha aplicado todavía.
 Después del despliegue, los usos son `theme-set light`, `theme-set dark`,
 `theme-toggle` y `theme-selector`.
 
+### Scripts individuales de grabación y OCR
+
+`screen-record-toggle` y `ocr-region` son scripts ejecutables individuales de
+`.local/bin/`. Sus enlaces activos apuntan al checkout:
+
+```text
+~/.local/bin/screen-record-toggle -> ~/linuxpc-dotfiles/.local/bin/screen-record-toggle
+~/.local/bin/ocr-region -> ~/linuxpc-dotfiles/.local/bin/ocr-region
+```
+
+Para revertir el OCR, quitar solo el bloque `SUPER + ALT + S` de
+`modules/binds.lua` y el enlace `~/.local/bin/ocr-region`. Si los modelos
+`tesseract-data-eng` y `tesseract-data-spa` no tienen otro consumidor, se pueden
+desinstalar por separado con Pacman; `tesseract` debe evaluarse antes de
+retirarlo porque ya estaba instalado antes de esta integración.
+
+`screen-record-toggle` depende de `slurp`, `wf-recorder`, `pactl` (de
+`pipewire-pulse`), `xdg-user-dirs`, `util-linux` y `libnotify`. La grabación de
+audio usa el monitor del sink predeterminado y no captura el micrófono.
+
+Ambos scripts forman parte del historial Git.
+
 **Registro histórico:** `wordreference-toggle` se desplegaba como enlace
 individual y dependía de la webapp local de Firefox, `hyprctl`, `jq` y
 `gtk-launch`. La integración especial se retiró: ya no hay script ni enlace

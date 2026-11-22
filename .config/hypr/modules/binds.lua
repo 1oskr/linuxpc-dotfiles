@@ -12,6 +12,13 @@ hl.bind(
 )
 
 
+hl.bind(
+    "SUPER + ALT + G",
+    hl.dsp.exec_cmd("$HOME/.local/bin/screen-record-toggle"),
+    { description = "Iniciar o detener grabación" }
+)
+
+
 --cerrar ventana activa
 hl.bind(
     "ALT + Q",

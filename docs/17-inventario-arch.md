@@ -75,7 +75,7 @@ quedan clasificados una sola vez:
 `nvidia-utils`, `openssh`, `orchis-theme`, `os-prober`,
 `papirus-icon-theme`, `pipewire`, `pipewire-pulse`, `qt5-wayland`,
 `qt6-wayland`, `rofi`, `satty`, `snap-pac`, `snapper`,
-`starship`, `sudo`, `sunshine-bin`, `ttf-meslo-nerd`, `waybar`,
+`starship`, `sudo`, `sunshine-bin`, `ttf-meslo-nerd`, `waybar`, `wf-recorder`,
 `wireplumber`, `wl-clipboard`, `xdg-desktop-portal-hyprland`, `yay`, `yazi`
 y `zsh`.
 
@@ -98,7 +98,7 @@ y `zsh`.
 `apple_hyprcursor`, `brightnessctl`, `dunst`, `geoclue`, `imagemagick`,
 `imv`, `inotify-tools`, `mpvpaper`, `nwg-look`,
 `polkit-kde-agent`, `python-lz4`, `redshift`, `volantes-cursors-git`,
-`waypaper`, `waywallen-display` y `wf-recorder`.
+`waypaper` y `waywallen-display`.
 
 ### Excluidos del estado previsto
 
@@ -108,8 +108,8 @@ excluido: sus atajos fueron sustituidos por Hyprland y Rofi, y el paquete ya no
 está instalado. Durante P1-03 se había clasificado como requerido; esa decisión
 histórica quedó superada. Esta clasificación no ejecuta cambios en el sistema.
 
-La clasificación de los 117 explícitos observados en P1-03 suma ahora 48
-requeridos, 50 opcionales aceptados, 17 pendientes y 2 excluidos. Las cifras de
+La clasificación de los 117 explícitos observados en P1-03 suma ahora 49
+requeridos, 50 opcionales aceptados, 16 pendientes y 2 excluidos. Las cifras de
 la observación original se conservan arriba como evidencia histórica.
 
 La brecha declarativa quedó resuelta: [`packages/arch-aur.txt`](../packages/arch-aur.txt)
@@ -117,8 +117,9 @@ ya no incluye `snappy-switcher`; el paquete fue retirado del manifiesto.
 
 ## Dependencias directas promovidas al estado previsto
 
-Los siguientes paquetes oficiales no estaban marcados como explícitos, pero una
-configuración o script versionado utiliza directamente sus comandos:
+Los siguientes paquetes oficiales tienen consumidores directos en la
+configuración o los scripts versionados, con independencia de la razón de
+instalación registrada por Pacman:
 
 | Paquetes | Motivo y consumidor |
 |---|---|
@@ -135,6 +136,7 @@ configuración o script versionado utiliza directamente sus comandos:
 | `sed` | Selección de temas de Btop desde `.zshrc` |
 | `systemd` | `systemctl` utilizado por scripts de energía |
 | `util-linux` | Exclusión mutua de `waybar-hover` mediante `flock` |
+| `wf-recorder`, `xdg-user-dirs`, `libnotify` | Grabación iniciada por `screen-record-toggle`: codificación, resolución de `Videos` y notificaciones |
 
 Su presencia en `arch-official.txt` expresa dependencia directa de LinuxPC. No
 modifica la razón registrada actualmente por Pacman.
@@ -230,7 +232,7 @@ adopte una decisión:
 | Temas de cursor | Volantes y Bibata tienen paquetes AUR comprobados; Oreo y los temas Hyprcursor convertidos son recursos locales sin fuente ni reconstrucción verificadas | P2-04 |
 | `yay-debug` | Símbolos de depuración explícitos sin justificación | Excluido; revisar solo si aparece una necesidad de diagnóstico |
 | Huérfanos | Cinco paquetes de depuración y cinco herramientas o bibliotecas sin dependientes | P1-15; no promover ni eliminar automáticamente |
-| Brightnessctl, Geoclue, ImageMagick, imv, inotify-tools, nwg-look y wf-recorder | Explícitos sin propósito canónico suficiente | P1-07 o P1-15 según su función |
+| Brightnessctl, Geoclue, ImageMagick, imv, inotify-tools, nwg-look | Explícitos sin propósito canónico suficiente | P1-07 o P1-15 según su función |
 | `python-lz4` | Explícito sin consumidor directo documentado | P1-15 |
 | Waywallen Flatpak e integración AUR | El Flatpak se acepta como aplicación opcional; la necesidad de la integración AUR no está resuelta | P1-07 y P2-01 |
 
