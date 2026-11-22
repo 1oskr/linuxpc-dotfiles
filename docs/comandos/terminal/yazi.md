@@ -27,10 +27,9 @@ Guía verificada con la documentación oficial de Yazi 26.5.6 y adaptada a la co
 |---|---|
 | `g h` | `/home/oscar` |
 | `g d` | `/home/oscar/linuxpc-dotfiles` |
-| `g w` | `/home/oscar/Pictures/Wallpapers` |
+| `g w` | `/home/oscar/Imágenes/Wallpapers` |
 | `g m` | `/mnt/hdd` |
 | `g c` | `/home/oscar/linuxpc-dotfiles/docs/comandos` |
-| `g p` | `~/Projects` — actualmente no existe |
 
 ## 3. Abrir archivos
 

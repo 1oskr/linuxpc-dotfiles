@@ -1,0 +1,28 @@
+[opener]
+
+image = [
+  { run = 'imv %s', orphan = true, for = "unix", desc = "Abrir con imv" },
+]
+
+video = [
+  { run = 'vlc %s', orphan = true, for = "unix", desc = "Abrir con VLC" },
+]
+
+pdf = [
+  { run = 'zathura %s', orphan = true, for = "unix", desc = "Abrir con Zathura" },
+]
+
+text = [
+  { run = 'code --reuse-window %s', orphan = true, for = "unix", desc = "Abrir con VS Code" },
+]
+
+[open]
+
+prepend_rules = [
+  { mime = "text/*", use = "text" },
+  { url = "*.{md,markdown,txt,lua,toml,conf,json,jsonc,yaml,yml,tex,bib,py,sh,zsh}", use = "text" },
+
+  { mime = "image/*", use = "image" },
+  { mime = "video/*", use = "video" },
+  { mime = "application/pdf", use = "pdf" },
+]

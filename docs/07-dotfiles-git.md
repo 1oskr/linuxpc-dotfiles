@@ -103,6 +103,19 @@ gestión dinámica sin depender del selector global.
 .config/rofi/
 ```
 
+### Yazi
+
+```text
+.config/yazi/
+```
+
+La configuración declarativa de Yazi está formada por `init.lua`,
+`keymap.toml`, `package.toml`, `theme.toml` y `yazi.toml`. La copia activa usa
+enlaces simbólicos individuales hacia estos cinco archivos; el directorio
+`~/.config/yazi/plugins/` permanece físico y fuera del repositorio para que los
+plugins gestionados por `ya pkg` no se mezclen con la configuración declarativa.
+Los cinco archivos forman parte del historial Git.
+
 ### Btop
 
 ```text

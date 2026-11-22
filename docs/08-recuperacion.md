@@ -254,6 +254,66 @@ considerarse disponibles durante una recuperación en otra instalación.
 El script y su enlace activo fueron retirados; no forman parte del despliegue
 actual. La webapp de Firefox permanece disponible por su lanzador propio.
 
+### Incorporar Yazi mediante enlaces individuales
+
+Yazi conserva cinco archivos declarativos en el repositorio y sus plugins en
+`~/.config/yazi/plugins/`. Antes de enlazar los archivos debe respaldarse cada
+archivo activo; no debe enlazarse el directorio completo porque eso mezclaría
+plugins generados con la configuración versionada.
+
+El procedimiento siguiente crea un respaldo nuevo y no sobrescribe uno
+existente:
+
+```bash
+set -eu
+
+repo="$HOME/linuxpc-dotfiles/.config/yazi"
+active="$HOME/.config/yazi"
+backup="$HOME/.config/yazi-backup-$(date +%Y%m%d-%H%M%S)"
+files="init.lua keymap.toml package.toml theme.toml yazi.toml"
+
+test ! -e "$backup"
+test -d "$active/plugins"
+test ! -L "$active/plugins"
+mkdir -m 700 "$backup"
+
+for file in $files; do
+    test -f "$active/$file"
+    test ! -L "$active/$file"
+    test -f "$repo/$file"
+    cmp -s "$active/$file" "$repo/$file"
+    cp -a "$active/$file" "$backup/$file"
+    cmp -s "$backup/$file" "$active/$file"
+done
+
+for file in $files; do
+    rm "$active/$file"
+    ln -s "$repo/$file" "$active/$file"
+done
+```
+
+La instalación o regeneración posterior de plugins debe utilizar `package.toml`
+sin copiar `plugins/` al repositorio. No se ejecuta `ya pkg` como parte de este
+procedimiento. Las operaciones de `ya pkg` que modifiquen el manifiesto deben
+tratarse como cambios deliberados del repositorio.
+
+Para revertir la migración, se retiran únicamente los cinco enlaces y se
+restauran los archivos del respaldo utilizado:
+
+```bash
+backup="$HOME/.config/yazi-backup-YYYYMMDD-HHMMSS"
+files="init.lua keymap.toml package.toml theme.toml yazi.toml"
+
+for file in $files; do
+    test -L "$HOME/.config/yazi/$file"
+    unlink "$HOME/.config/yazi/$file"
+    cp -a "$backup/$file" "$HOME/.config/yazi/$file"
+done
+```
+
+El respaldo de una máquina concreta no debe considerarse disponible durante
+una instalación nueva; debe crearse uno nuevo antes de sustituir archivos.
+
 ## Recuperación ante errores en `/etc/fstab`
 
 ### Verificar sintaxis

@@ -190,6 +190,10 @@ Ambos documentos son complementarios:
 | `.config/kitty/` | Oscar | Terminal gráfico | Arch Linux; portabilidad por verificar | Configuración personal no sensible | La copia activa `~/.config/kitty/kitty.conf` está enlazada al repositorio; `themes/active.conf` es estado derivado fuera de Git; los perfiles light/dark son fuentes versionadas | P1-13 y P2-03 |
 | `.config/rofi/` | Oscar | Lanzador, menús y temas | Arch Linux y Wayland | Configuración personal no sensible | `config.rasi` activo está enlazado al repositorio; `theme.rasi` activo es estado derivado generado por `theme-set`; la antigua fuente `.config/rofi/theme.rasi` fue retirada del árbol de trabajo y los temas light/dark son fuentes versionadas | P1-13 y P2-03 |
 | `.config/mako/` | Oscar | Notificaciones y temas | Arch Linux y Wayland | Configuración personal no sensible | `config` activo está enlazado al repositorio; `themes/active.conf` es estado derivado y solo contiene colores dependientes del modo; los perfiles light/dark son fuentes versionadas | P1-13 y P2-03 |
+| `.config/yazi/` | Oscar | Gestor de archivos y abridores | Arch Linux; portabilidad por verificar | Configuración personal no sensible | `init.lua`, `keymap.toml`, `package.toml`, `theme.toml` y `yazi.toml` son declarativos y están versionados; los cinco archivos activos se enlazan individualmente; los plugins permanecen fuera del repositorio | P1-13 y P2-03 |
+| `~/.config/yazi/plugins/` | Oscar | Plugins de Yazi gestionados por `ya pkg` | Arch Linux | Estado generado o instalado localmente | Directorio físico fuera de Git; se regenera desde `package.toml` y no debe enlazarse al repositorio | P1-13 y P2-03 |
+| `~/.cache/yazi/` | Oscar | Caché de paquetes y ejecución | Arch Linux | Estado generado o efímero | Fuera de Git; puede contener plugins no declarados por la configuración activa | P1-13 y P2-03 |
+| `~/.local/state/yazi/` | Oscar | Estado persistente de Yazi | Arch Linux | Estado generado o efímero | Fuera de Git; no forma parte de la reconstrucción declarativa | P1-13 y P2-03 |
 | `.config/matuwall/` | Oscar | Selector y preferencias de wallpapers | Arch Linux y LinuxPC | Configuración específica de LinuxPC | El directorio activo enlaza al repositorio y la aplicación genera un respaldo dentro de él; la selección activa pertenece a `hyprpaper.conf` como estado personal/generado | P2-01 |
 | `.config/systemd/` | Oscar | Overrides declarativos de servicios de usuario | Arch Linux | Configuración específica de LinuxPC | La habilitación y los enlaces efectivos pertenecen al sistema, no al repositorio | P1-04 y P1-09 |
 | `.local/bin/` | Oscar | Utilidades mantenibles del usuario | Principalmente Arch Linux y Wayland | Configuración personal no sensible | Los scripts de wallpaper derivan roles desde la geometría efectiva y `waybar-hover` deriva el adaptador desde la salida; `waybar-gpu` es un consumidor específico de LinuxPC para NVIDIA. `powermenu` diverge de su copia activa | [P1-03](17-inventario-arch.md), completado; P1-10 completado, P1-13 y P2-03 |
@@ -262,6 +266,14 @@ La arquitectura, organización y materialización de los perfiles light/dark de
 Kitty, Rofi, Mako y Hyprland están descritas en
 [Dotfiles y Git](07-dotfiles-git.md). Este documento conserva su clasificación
 como configuración o estado derivado según corresponda.
+
+En Yazi, los cinco archivos declarativos bajo `.config/yazi/` son la fuente
+versionada. `~/.config/yazi/plugins/` permanece como directorio local para que
+`ya pkg` regenere o instale sus plugins fuera del repositorio. La copia activa
+usa enlaces individuales; por ello una operación de `ya pkg` que modifique
+`package.toml` también podría modificar el archivo del repositorio a través del
+enlace. La caché bajo `~/.cache/yazi/` y el estado bajo
+`~/.local/state/yazi/` no forman parte de Git.
 
 Waybar no tiene un archivo activo derivado para el selector global. Su
 `style.css` versionado mantiene siempre el estilo negro actual; no se crean

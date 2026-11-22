@@ -1,0 +1,34 @@
+[[mgr.prepend_keymap]]
+on = [ "g", "h" ]
+run = "cd ~"
+desc = "Home"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "d" ]
+run = "cd ~/linuxpc-dotfiles"
+desc = "Dotfiles"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "w" ]
+run = "cd ~/Imágenes/Wallpapers"
+desc = "Wallpapers"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "m" ]
+run = "cd /mnt/hdd"
+desc = "HDD"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "c" ]
+run = "cd ~/linuxpc-dotfiles/docs/comandos"
+desc = "Manual de comandos"
+
+[[mgr.prepend_keymap]]
+on = [ "c", "m" ]
+run = "plugin chmod"
+desc = "Cambiar permisos"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "t" ]
+run = "cd ~/.local/share/Trash/files"
+desc = "Papelera"

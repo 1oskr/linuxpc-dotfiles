@@ -1,0 +1,70 @@
+[mgr]
+cwd = { fg = "#67E8F9", bold = true }
+
+hovered = { fg = "#EAEAEA", bg = "#1E293B", bold = true }
+preview_hovered = { underline = true }
+
+find_keyword = { fg = "#FF6B6B", italic = true }
+find_position = { fg = "#D68CA6", bg = "reset", italic = true }
+
+marker_copied = { fg = "#67E8F9", bg = "#67E8F9" }
+marker_cut = { fg = "#FF6B6B", bg = "#FF6B6B" }
+marker_marked = { fg = "#D68CA6", bg = "#D68CA6" }
+marker_selected = { fg = "#8B5CF6", bg = "#8B5CF6" }
+
+tab_active = { fg = "#050816", bg = "#67E8F9", bold = true }
+tab_inactive = { fg = "#94A3B8", bg = "#111827" }
+tab_width = 1
+
+border_symbol = "│"
+border_style = { fg = "#c5c5c5" }
+
+
+
+
+[filetype]
+
+rules = [
+  # Carpetas
+  { url = "*/", fg = "#37f3d3", bold = true },
+
+  # Markdown y texto
+  { url = "*.{md,markdown,txt}", fg = "#93d9ff" },
+
+  # Código y configuración
+  { url = "*.{lua,toml,json,jsonc,yaml,yml,conf,ini}", fg = "#D68CA6" },
+  { url = "*.{py,sh,zsh,bash}", fg = "#d987ff" },
+  { url = "*.{tex,bib}", fg = "#67E8F9" },
+
+  # Imágenes separadas por extensión
+  { url = "*.{jpg,jpeg}", fg = "#cbffad" },
+  { url = "*.png", fg = "#d7ff9a" },
+
+  # Otras imágenes
+  { mime = "image/*", fg = "#FFB86C" },
+
+  # Videos y audio
+  { mime = "video/*", fg = "#FF6B6B" },
+  { mime = "audio/*", fg = "#FF79C6" },
+
+  # PDF
+  { mime = "application/pdf", fg = "#ff177c" },
+
+  # Archivos comprimidos
+  { url = "*.{zip,7z,rar,tar,gz,bz2,xz,zst}", fg = "#ff0000" },
+
+  # Ejecutables
+  { url = "*", is = "exec", fg = "#5d88ff", bold = true },
+
+  # Enlaces simbólicos
+  { url = "*", is = "link", fg = "#8BE9FD", italic = true },
+
+  # Enlaces rotos
+  { url = "*", is = "orphan", fg = "#FF5555", bold = true },
+
+  # Archivos vacíos
+  { mime = "inode/empty", fg = "#6B7280", italic = true },
+
+  # Resto
+  { url = "*", fg = "#EAEAEA" },
+]
