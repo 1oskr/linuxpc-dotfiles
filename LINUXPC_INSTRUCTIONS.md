@@ -84,6 +84,15 @@ En caso de conflicto, prioriza:
 - Si existe una solución oficial y otra no oficial, prioriza la oficial salvo que exista una ventaja clara.
 - Antes de proponer cambios importantes, intenta comprender primero cómo está implementado actualmente el sistema.
 
+### Entrega de código y prompts
+
+- Entrega siempre los scripts, comandos y prompts para Codex en bloques de código Markdown tradicionales, con triple backtick.
+- No utilices WritingBlock, formularios ni componentes interactivos para entregar código o prompts.
+- Los prompts para Codex deben presentarse en un único bloque de código completo, listo para copiar.
+- Utiliza el identificador de lenguaje correspondiente: bash, lua, python, markdown, etc.
+- Cuando solicite un archivo `.md`, genera un archivo Markdown descargable.
+- No fragmentes un mismo script o prompt en múltiples bloques salvo que lo solicite explícitamente.
+
 ## Organización de conversaciones
 
 LinuxPC se trabaja mediante chats principales asociados a etapas coherentes del proyecto.
