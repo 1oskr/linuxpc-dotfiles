@@ -176,6 +176,12 @@ hl.bind(
 )
 
 hl.bind(
+    "SUPER + ALT + C",
+    hl.dsp.exec_cmd("$HOME/.local/bin/linuxpc-settings"),
+    { description = "Abrir LinuxPC Settings" }
+)
+
+hl.bind(
     "SUPER + TAB",
     hl.dsp.exec_cmd("rofi -show window"),
     { description = "Seleccionar ventana" }
@@ -259,25 +265,6 @@ hl.bind(
     "SUPER + ALT + S",
     hl.dsp.exec_cmd("$HOME/.local/bin/ocr-region"),
     { description = "Copiar texto de región" }
-)
-
--- Selector de wallpapers
-hl.bind(
-    "SUPER + ALT + W",
-    hl.dsp.exec_cmd("~/.local/bin/wallpaper-selector")
-)
-
--- Selector de luz cálida
-hl.bind(
-    "SUPER + ALT + N",
-    hl.dsp.exec_cmd("~/.local/bin/hyprsunset-selector"),
-    { description = "Controlar luz cálida" }
-)
-
-hl.bind(
-    "SUPER + ALT + T",
-    hl.dsp.exec_cmd("$HOME/.local/bin/theme-selector"),
-    { description = "Seleccionar tema" }
 )
 
 -- Grupos de ventanas: pestañas manuales

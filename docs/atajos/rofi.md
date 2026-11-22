@@ -138,9 +138,9 @@ Los binds globales se mantienen documentados en [Hyprland](hyprland.md):
 | `SUPER + TAB` | Selector visual de ventanas | `rofi -show window` | Registrado; apertura probada; selección pendiente | El modo `window` incluye ventanas de otros workspaces. |
 | `SUPER + ALT + SPACE` | Historial del portapapeles | `~/.local/bin/cliphist-rofi` | Registrado; pendiente | Usa `cliphist list`, Rofi `dmenu` y `wl-copy`. |
 | `SUPER + ESCAPE` | Menú de apagado | `~/.local/bin/powermenu` | Registrado; pendiente | Cerrar sesión, reiniciar y apagar. |
-| `SUPER + ALT + W` | Selector de wallpapers | `~/.local/bin/wallpaper-selector` | Registrado; pendiente | Dos menús `dmenu`; el segundo deshabilita la entrada de texto. |
-| `SUPER + ALT + N` | Selector de luz cálida | `~/.local/bin/hyprsunset-selector` | Registrado; pendiente | Selecciona apagado o temperatura. |
-| `SUPER + ALT + T` | Selector de tema | `~/.local/bin/theme-selector` | Registrado; pendiente | Selecciona claro u oscuro. |
+
+Los selectores de wallpapers, luz cálida, tema y escala se abren desde LinuxPC
+Settings en `drun`, sin atajos globales propios.
 
 Rofi no recibe necesariamente todas las teclas `SUPER`: mientras el menú tiene
 el foco puede capturarlas, pero la auditoría no permite afirmar si Rofi o
@@ -156,6 +156,7 @@ workspaces.
 | `wallpaper-selector` | Monitores y archivos de imagen | `-i`, `-show-icons`, `-theme-str`, entrada deshabilitada en el selector de imagen | Modifica `hyprpaper.conf` y aplica wallpapers. |
 | `hyprsunset-selector` | Temperaturas fijas | `-i`, prompt `Luz cálida` | Ejecuta `hyprctl hyprsunset`. |
 | `theme-selector` | Claro/oscuro | `-i`, prompt `Tema` | Llama a `theme-set`. |
+| `monitor-scale-selector` | Cuatro escalas | `-i`, `-no-custom`, prompt `Escala de pantalla` | Llama a `monitor-scale-set`; cancelar no cambia el perfil. |
 | `bluetooth-selector` | Dispositivos y acciones | `-i`, `-format i`, placeholder personalizado | Gestiona Bluetooth mediante `bluetoothctl`. |
 | `wifi-selector` | Redes y acciones | `-i`, `-format i`, placeholder personalizado | Consulta y gestiona Wi-Fi mediante NetworkManager. |
 | `cursor-selector` | Temas de cursor | `-i`, prompt `Cursor` | Modifica la configuración del cursor. |

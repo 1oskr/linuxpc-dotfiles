@@ -104,19 +104,45 @@ Configuración específica del equipo:
 `hyprland.lua` carga este perfil, que concentra la topología física de
 LinuxPC. `modules/monitors.lua` ya no existe.
 
-Topología declarada en el perfil actual. Las posiciones se comprobaron con
-`hyprctl monitors`; la nueva posición de `DP-2` se aplicó mediante
-`hyprctl eval`. Queda pendiente verificar su aplicación desde el perfil
-después de recargar Hyprland:
+`machines/linuxpc.lua` declara tres salidas físicas y cuatro perfiles de escala.
+Lee el perfil desde `~/.local/state/linuxpc/monitor-scale`; cuando el archivo
+no existe, usa `133` y conserva la configuración local de 4/3. El selector
+`monitor-scale-selector` abre Rofi y delega el cambio en `monitor-scale-set`.
+Este último exige las tres salidas, guarda el estado fuera de Git, recarga
+Hyprland y comprueba escala, posiciones, resolución, frecuencia y rotación.
+Si falla, restaura el perfil anterior y vuelve a recargar. El archivo de estado
+permite recuperar el perfil entre sesiones; esa persistencia tras reiniciar
+Hyprland sigue pendiente de comprobación. El selector se abre desde LinuxPC
+Settings. Requiere Bash y Rofi; el aplicador usa Bash,
+`jq`, `flock` (util-linux), `hyprctl` y utilidades básicas del sistema.
+
+| Perfil | `HDMI-A-1` | `DP-2` | `DP-1` | Estado |
+|---|---|---|---|---|
+| 100 % | `0x0` | `1080x400` | `3000x500` | Posiciones probadas manualmente por Oscar. |
+| 125 % | `0x0` | `864x320` | `2400x400` | Posiciones probadas manualmente por Oscar. |
+| 133 % (`4/3`) | `0x0` | `810x300` | `2250x375` | Configuración local actual probada por Oscar. |
+| 150 % | `0x0` | `720x267` | `2000x333` | Probado visualmente por Oscar; funciona correctamente. |
+
+Las resoluciones y frecuencias declaradas permanecen fijas en los cuatro
+perfiles:
 
 | Salida | Monitor | Modo | Posición | Escala | Transformación |
 |---|---|---|---|---:|---:|
-| `DP-1` | Samsung LC24RG50 | 1920x1080@143.98 | `3000x500` | 1 | 0 (normal) |
-| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | `1080x400` | 1 | 0 (normal) |
-| `HDMI-A-1` | Samsung S24F350 | 1920x1080@60 | `0x0` | 1 | 1 |
+| `DP-1` | Samsung LC24RG50 | 1920x1080@143.98 | Según perfil | Según perfil | 0 (normal) |
+| `DP-2` | Samsung LS27DG30X | 1920x1080@180 | Según perfil | Según perfil | 0 (normal) |
+| `HDMI-A-1` | Samsung S24F350 | 1920x1080@60 | `0x0` | Según perfil | 1 |
 
 La transformación `3` de `HDMI-A-1` corresponde al registro anterior; el perfil
 actual declara `transform = 1`.
+
+La sintaxis Lua, `hyprland --verify-config` y pruebas aisladas de los cuatro
+perfiles, la cancelación y la reversión pasaron. Oscar confirmó que el selector,
+los cambios entre perfiles y la revisión visual de 150 % funcionan en sesión.
+Quedan pendientes la persistencia tras reiniciar Hyprland y la continuidad del
+cursor. Para volver al perfil de referencia: `monitor-scale-set 133`. Si la
+sesión queda inaccesible,
+eliminar `~/.local/state/linuxpc/monitor-scale` recupera el perfil `133` en el
+siguiente inicio o recarga.
 
 ### Modelo de workspaces y ventanas
 
@@ -150,7 +176,6 @@ Atajos añadidos o modificados en `modules/binds.lua`:
 - `SUPER + RETURN` abre Kitty.
 - `SUPER + C` ejecuta `hyprpicker -a` y copia al portapapeles el color
   seleccionado.
-- `SUPER + ALT + T` abre `theme-selector` para elegir el modo visual.
 
 La configuración se verificó con `hyprland --verify-config`, con resultado
 correcto.
@@ -191,11 +216,33 @@ ventana extraída; desbloqueado, permite insertarla de nuevo.
 ### Selector de archivos GTK
 
 El selector de archivos de `xdg-desktop-portal-gtk` tiene una regla específica
-para la clase `Xdg-desktop-portal-gtk` en
+para la clase `^xdg-desktop-portal-gtk$` en
 [`modules/rules.lua`](../.config/hypr/modules/rules.lua). La ventana permanece
-flotante, con tamaño inicial de `900 × 1000` píxeles y centrada en el monitor
-actual. La comprobación interactiva reportada confirmó la posición, las
-dimensiones y el funcionamiento correcto de la ventana completa.
+flotante, con tamaño inicial de `700 × 650` píxeles y centrada en el monitor
+actual. La exportación PDF desde Obsidian se comprobó satisfactoriamente con
+escalado fraccionario.
+
+### LinuxPC Settings
+
+`~/.local/bin/linuxpc-settings` abre una ventana GTK4 + Libadwaita con acceso a
+siete selectores existentes. Agrupa tema, wallpapers y cursor en **Apariencia**;
+escala y luz cálida en **Pantallas**; Wi-Fi y Bluetooth en **Conectividad**.
+Cada botón ejecuta el script correspondiente desde `~/.local/bin`, sin asumir
+la responsabilidad de aplicar la configuración. El código oculta la ventana
+antes de abrir Rofi y la vuelve a presentar al terminar el selector.
+
+El ejecutable versionado está en `.local/bin/linuxpc-settings` y el lanzador
+`org.linuxpc.Settings.desktop` en `.local/share/applications/`. Ambos están
+enlazados desde sus ubicaciones activas en `~/.local`. Requiere `python`,
+`python-gobject`, `gtk4` y `libadwaita`, ya instalados. No mantiene un servicio
+ni un proceso en segundo plano una vez cerrada la ventana. La sintaxis, las
+siete rutas, el lanzador y la apertura de la ventana durante tres segundos se
+validaron. Oscar confirmó la apertura desde Rofi, las tres secciones con siete
+opciones, la apertura de los selectores, el regreso a la aplicación y la
+recuperación del foco. Se abre desde `rofi -show drun` buscando **LinuxPC
+Settings**, o directamente con `~/.local/bin/linuxpc-settings`. Para retirar
+solo este acceso gráfico, se pueden quitar los dos enlaces activos de
+`~/.local` sin alterar los selectores.
 
 ### WordReference
 
@@ -679,7 +726,7 @@ matuwall-linuxpc-patch restore
 ~/.local/bin/hyprsunset-selector
 ```
 
-Hyprsunset arranca con la sesión de Hyprland. `SUPER + ALT + N` abre
+Hyprsunset arranca con la sesión de Hyprland. LinuxPC Settings abre
 `hyprsunset-selector`, que permite desactivar la corrección de color o elegir
 temperaturas de 3000 K, 3500 K, 4000 K, 4500 K y 5000 K mediante Rofi. El
 selector comprueba que Hyprsunset esté ejecutándose y aplica el cambio mediante

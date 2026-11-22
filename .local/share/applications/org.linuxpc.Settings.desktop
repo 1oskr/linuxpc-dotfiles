@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LinuxPC Settings
+Comment=Configuración de apariencia, pantallas y conectividad
+Exec=/home/oscar/.local/bin/linuxpc-settings
+TryExec=/home/oscar/.local/bin/linuxpc-settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;GTK;
+Keywords=tema;fondos;cursor;escala;monitores;wifi;bluetooth;

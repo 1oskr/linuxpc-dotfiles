@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [[ "$#" -ne 1 ]]; then
+    printf 'Uso: monitor-scale-set <100|125|133|150>\n' >&2
+    exit 2
+fi
+
+case "$1" in
+    100) scale='1'; dp2='1080x400'; dp1='3000x500' ;;
+    125) scale='1.25'; dp2='864x320'; dp1='2400x400' ;;
+    133) scale='1.3333333333333333'; dp2='810x300'; dp1='2250x375' ;;
+    150) scale='1.5'; dp2='720x267'; dp1='2000x333' ;;
+    *) printf 'Escala no válida: %s\n' "$1" >&2; exit 2 ;;
+esac
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc"
+state_file="$state_dir/monitor-scale"
+mkdir -p -- "$state_dir"
+
+exec 9> "$state_dir/.monitor-scale.lock"
+flock -x 9
+
+previous='133'
+had_state=0
+if [[ -f "$state_file" ]]; then
+    had_state=1
+    IFS= read -r previous < "$state_file" || true
+    case "$previous" in
+        100|125|133|150) ;;
+        *) printf 'Estado de escala no válido: %s\n' "$state_file" >&2; exit 1 ;;
+    esac
+fi
+
+before="$(hyprctl monitors -j)" || {
+    printf 'No se pudo consultar Hyprland.\n' >&2
+    exit 1
+}
+
+jq -e '
+    def refresh($name; $rate):
+        (map(select(.name == $name))[0].refreshRate - $rate | abs) < 0.1;
+    length == 3 and
+    (map(.name) | sort) == ["DP-1", "DP-2", "HDMI-A-1"] and
+    all(.[]; .width == 1920 and .height == 1080 and
+        (.refreshRate | type) == "number" and (.scale | type) == "number") and
+    refresh("DP-1"; 143.98) and refresh("DP-2"; 180) and
+    refresh("HDMI-A-1"; 60) and
+    (map(select(.name == "HDMI-A-1"))[0].transform == 1)
+' <<< "$before" >/dev/null || {
+    printf 'Se requieren los tres monitores esperados, con sus modos nativos y HDMI-A-1 rotado.\n' >&2
+    exit 1
+}
+
+if [[ "$1" == "$previous" ]]; then
+    exit 0
+fi
+
+write_state() {
+    local temporary
+    temporary="$(mktemp "$state_dir/.monitor-scale.XXXXXX")"
+    printf '%s\n' "$1" > "$temporary"
+    mv -- "$temporary" "$state_file"
+}
+
+restore_previous() {
+    if [[ "$had_state" -eq 1 ]]; then
+        write_state "$previous"
+    else
+        rm -f -- "$state_file"
+    fi
+    hyprctl reload >/dev/null || printf 'No se pudo recargar el perfil anterior.\n' >&2
+}
+
+write_state "$1"
+
+if ! hyprctl reload >/dev/null; then
+    printf 'Falló la recarga; restaurando el perfil anterior.\n' >&2
+    restore_previous
+    exit 1
+fi
+
+after="$(hyprctl monitors -j)" || after=''
+if ! jq -e \
+    --argjson scale "$scale" --arg dp1 "$dp1" --arg dp2 "$dp2" \
+    --argjson before "$before" '
+    def at($name): map(select(.name == $name))[0];
+    def position($value): (.x | tostring) + "x" + (.y | tostring) == $value;
+    length == 3 and
+    (map(.name) | sort) == ["DP-1", "DP-2", "HDMI-A-1"] and
+    all(.[]; . as $monitor |
+        ($before | at($monitor.name)) as $old |
+        .width == $old.width and .height == $old.height and
+        ((.refreshRate - $old.refreshRate) | abs) < 0.01 and
+        .transform == $old.transform and
+        ((.scale - $scale) | abs) < 0.001) and
+    (at("DP-1") | position($dp1)) and
+    (at("DP-2") | position($dp2)) and
+    (at("HDMI-A-1") | position("0x0"))
+' <<< "$after" >/dev/null 2>&1; then
+    printf 'La configuración efectiva no coincide; restaurando el perfil anterior.\n' >&2
+    restore_previous
+    exit 1
+fi

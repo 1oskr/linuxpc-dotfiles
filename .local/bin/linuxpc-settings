@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+
+"""Acceso gráfico a los selectores existentes de LinuxPC."""
+
+import os
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+
+
+SECTIONS = (
+    (
+        "Apariencia",
+        (
+            ("Tema claro/oscuro", "Cambiar el tema del escritorio", "preferences-desktop-appearance-symbolic", "theme-selector"),
+            ("Fondos de pantalla", "Elegir una imagen para los monitores", "preferences-desktop-wallpaper-symbolic", "wallpaper-selector"),
+            ("Cursor", "Elegir el tema y tamaño del cursor", "input-mouse-symbolic", "cursor-selector"),
+        ),
+    ),
+    (
+        "Pantallas",
+        (
+            ("Escala de monitores", "Ajustar el tamaño de la interfaz", "video-display-symbolic", "monitor-scale-selector"),
+            ("Luz cálida", "Ajustar la temperatura de color", "weather-clear-night-symbolic", "hyprsunset-selector"),
+        ),
+    ),
+    (
+        "Conectividad",
+        (
+            ("Wi-Fi", "Elegir una red inalámbrica", "network-wireless-symbolic", "wifi-selector"),
+            ("Bluetooth", "Gestionar dispositivos Bluetooth", "bluetooth-symbolic", "bluetooth-selector"),
+        ),
+    ),
+)
+
+
+class LinuxPCSettings(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id="org.linuxpc.Settings")
+        self.window = None
+        self.overlay = None
+        self.selector_running = False
+
+    def do_activate(self):
+        if self.window is not None:
+            if not self.selector_running:
+                self.window.present()
+            return
+
+        self.window = Adw.ApplicationWindow(application=self)
+        self.window.set_title("LinuxPC Settings")
+        self.window.set_default_size(620, 680)
+
+        page = Adw.PreferencesPage()
+        for heading, entries in SECTIONS:
+            group = Adw.PreferencesGroup(title=heading)
+            for title, description, icon, script in entries:
+                row = Adw.ActionRow(title=title, subtitle=description)
+                row.add_prefix(Gtk.Image.new_from_icon_name(icon))
+
+                button = Gtk.Button(label="Abrir", valign=Gtk.Align.CENTER)
+                button.connect("clicked", self.open_selector, script)
+                row.add_suffix(button)
+                row.set_activatable_widget(button)
+                group.add(row)
+            page.add(group)
+
+        toolbar = Adw.ToolbarView()
+        toolbar.add_top_bar(Adw.HeaderBar())
+        toolbar.set_content(page)
+
+        self.overlay = Adw.ToastOverlay()
+        self.overlay.set_child(toolbar)
+        self.window.set_content(self.overlay)
+        self.window.present()
+
+    def open_selector(self, _button, script):
+        if self.selector_running:
+            return
+
+        path = Path.home() / ".local/bin" / script
+        if not path.is_file() or not os.access(path, os.X_OK):
+            self.overlay.add_toast(Adw.Toast.new(f"No está disponible: {script}"))
+            return
+
+        self.selector_running = True
+        self.hold()
+        self.window.set_visible(False)
+        GLib.timeout_add(120, self._start_selector, str(path))
+
+    def _start_selector(self, path):
+        try:
+            process = Gio.Subprocess.new([path], Gio.SubprocessFlags.NONE)
+        except GLib.Error:
+            self._restore_window()
+            self.overlay.add_toast(Adw.Toast.new("No se pudo abrir el selector"))
+            return GLib.SOURCE_REMOVE
+
+        process.wait_async(None, self._selector_finished)
+        return GLib.SOURCE_REMOVE
+
+    def _selector_finished(self, process, result):
+        try:
+            process.wait_finish(result)
+        finally:
+            self._restore_window()
+
+    def _restore_window(self):
+        self.selector_running = False
+        self.window.present()
+        self.release()
+
+
+if __name__ == "__main__":
+    if not Gtk.init_check() or Gdk.Display.get_default() is None:
+        raise SystemExit("No se pudo conectar con una pantalla GTK")
+    raise SystemExit(LinuxPCSettings().run())

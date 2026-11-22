@@ -158,9 +158,10 @@ Firefox es el destino configurado para estos cuatro controles MPRIS.
 
 | Atajo | Función | Acción | Estado | Observaciones |
 |---|---|---|---|---|
-| `SUPER + ALT + W` | Elegir wallpaper | `~/.local/bin/wallpaper-selector` | Registrado; acción identificada; pendiente | No tiene descripción en Lua; requiere tres monitores activos y actualiza `hyprpaper.conf`. |
-| `SUPER + ALT + N` | Controlar luz cálida | `~/.local/bin/hyprsunset-selector` | Registrado; acción identificada; probado | Requiere Hyprsunset en ejecución; permite desactivar o seleccionar temperatura. |
-| `SUPER + ALT + T` | Seleccionar tema | `$HOME/.local/bin/theme-selector` | Registrado; acción identificada; pendiente | Selecciona modo claro u oscuro mediante Rofi y llama a `theme-set`. |
+| `SUPER + ALT + C` | Abrir LinuxPC Settings | `$HOME/.local/bin/linuxpc-settings` | Probado satisfactoriamente por Oscar | La regla para `org.linuxpc.Settings` abre la ventana flotante, centrada y enfocada en `DP-2`, conservando su tamaño. |
+
+Los selectores de wallpaper, luz cálida, tema y escala no tienen atajos
+globales propios; se abren desde LinuxPC Settings en el lanzador de aplicaciones.
 
 La prueba de Hyprsunset se conserva en [Arch Linux](../05-arch-linux.md#hyprsunset).
 

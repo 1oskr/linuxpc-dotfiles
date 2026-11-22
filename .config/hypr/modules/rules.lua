@@ -9,11 +9,22 @@ hl.window_rule({
 hl.window_rule({
     name = "xdg-desktop-portal-gtk-filechooser",
     match = {
-        initial_class = "^Xdg-desktop-portal-gtk$",
+        initial_class = "^xdg-desktop-portal-gtk$",
     },
     float = true,
-    size = { 900, 1000 },
+    size = { 700, 650 },
     center = true,
+})
+
+hl.window_rule({
+    name = "linuxpc-settings",
+    match = {
+        initial_class = "^org\\.linuxpc\\.Settings$",
+    },
+    float = true,
+    monitor = "DP-2",
+    center = true,
+    focus_on_activate = true,
 })
 
 hl.layer_rule({

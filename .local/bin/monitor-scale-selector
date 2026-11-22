@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+state_file="${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc/monitor-scale"
+real_script="$(readlink -f -- "${BASH_SOURCE[0]}")"
+scale_set="$(dirname -- "$real_script")/monitor-scale-set"
+
+[[ -x "$scale_set" ]] || {
+    printf 'Falta el ejecutable requerido: %s\n' "$scale_set" >&2
+    exit 1
+}
+
+current='133'
+if [[ -f "$state_file" ]]; then
+    IFS= read -r current < "$state_file" || true
+fi
+
+case "$current" in
+    100|125|133|150) ;;
+    *) printf 'Estado de escala no válido: %s\n' "$state_file" >&2; exit 1 ;;
+esac
+
+options=()
+for mode in 100 125 133 150; do
+    case "$mode" in
+        100) label='100 % — Normal' ;;
+        125) label='125 % — Grande' ;;
+        133) label='133 % — Intermedia' ;;
+        150) label='150 % — Muy grande' ;;
+    esac
+    if [[ "$mode" == "$current" ]]; then
+        options+=("◉  $label — Actual")
+    else
+        options+=("   $label")
+    fi
+done
+
+selected="$(printf '%s\n' "${options[@]}" | rofi -dmenu -i -no-custom -p 'Escala de pantalla')" || exit 0
+
+case "$selected" in
+    *'100 % — Normal'*) mode='100' ;;
+    *'125 % — Grande'*) mode='125' ;;
+    *'133 % — Intermedia'*) mode='133' ;;
+    *'150 % — Muy grande'*) mode='150' ;;
+    *) exit 0 ;;
+esac
+
+[[ "$mode" == "$current" ]] && exit 0
+exec "$scale_set" "$mode"
