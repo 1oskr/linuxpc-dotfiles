@@ -2,6 +2,10 @@
 
 Guía verificada con la documentación oficial de Yazi 26.5.6 y adaptada a la configuración actual de `oscar`.
 
+> **Advertencia histórica:** parte de esta guía corresponde a una versión
+> anterior de Yazi. Para el inventario vigente de atajos, consulte [Atajos de
+> Yazi](../../atajos/yazi.md).
+
 ## 1. Navegación
 
 | Tecla | Acción |

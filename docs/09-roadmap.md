@@ -335,19 +335,26 @@ Esta base no implica que los proyectos siguientes estén completados. Cada proye
 
 - **Estado:** Completado
 - **Objetivo:** definir el comportamiento funcional de navegación, colocación y reglas de aplicaciones.
-- **Resultado:** los workspaces principales `1`, `2` y `3` están asociados,
-  respectivamente, a `DP-1`, `DP-2` y `HDMI-A-1`; Hyprland enfoca el workspace
-  `2` al iniciar. `SUPER + 1..9` enfoca workspaces y `SUPER + SHIFT + 1..9`
-  mueve y sigue la ventana activa. La navegación y el movimiento direccionales
-  se mantienen con `SUPER` y `SUPER + SHIFT`. Las reglas actuales colocan VS
-  Code en workspace `1`, ChatGPT en `2` y Firefox en `3`; Kitty no tiene una
-  regla de workspace y está prevista para abrirse en el workspace actual. Se
+- **Resultado histórico de P1-11:** los workspaces principales `1`, `2` y `3`
+  están asociados, respectivamente, a `DP-1`, `DP-2` y `HDMI-A-1`; Hyprland
+  enfoca el workspace `2` al iniciar. `SUPER + 1..9` enfoca workspaces y
+  `SUPER + SHIFT + 1..9` mueve y sigue la ventana activa. La navegación y el
+  movimiento direccionales
+  se mantienen con `SUPER` y `SUPER + SHIFT`. Las reglas de entonces colocaban VS
+  Code en workspace `1`, ChatGPT en `2` y Firefox en `3`; Kitty no tenía una
+  regla de workspace y estaba prevista para abrirse en el workspace actual. Se
   verificó en runtime la colocación efectiva de VS Code, ChatGPT y Firefox,
   incluido VS Code con la clase `com.microsoft.VSCode`. Los grupos de ventanas se
   verificaron con tres ventanas: crear, deshacer, navegar, reordenar, extraer,
   bloquear y desbloquear funcionan; un grupo bloqueado impide reinsertar una
-  ventana extraída hasta desbloquearlo. Snappy
-  Switcher permanece como selector visual y global complementario.
+  ventana extraída hasta desbloquearlo. Snappy Switcher permanecía entonces
+  como selector visual y global complementario.
+
+- **Estado posterior:** `SUPER + A` y `SUPER + D` navegan hacia el workspace
+  anterior (`r-1`) y siguiente (`r+1`) del monitor actual. Las reglas de
+  asignación automática de VS Code, Kitty, ChatGPT y Firefox fueron retiradas.
+  También se retiró la integración especial de WordReference; su webapp de
+  Firefox permanece disponible. Snappy Switcher fue retirado posteriormente.
 
 - **Prioridad:** P1
 - **Prerequisitos:** ciclo de sesión estable y flujos cotidianos identificados.

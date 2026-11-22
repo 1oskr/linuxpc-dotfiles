@@ -35,6 +35,7 @@ Registro técnico del diseño, instalación, configuración, mantenimiento y rec
 17. [Inventario declarativo de Arch Linux](17-inventario-arch.md)
 18. [Inventario de configuración del sistema](18-inventario-configuracion-sistema.md)
 19. [Contrato de reconstrucción de Arch Linux](19-contrato-reconstruccion-arch.md)
+20. [Atajos de LinuxPC](atajos/README.md)
 
 ## Principios
 

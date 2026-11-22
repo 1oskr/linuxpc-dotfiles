@@ -205,7 +205,7 @@ abrirlo.
 dos ventanas independientes y se restauró el foco original. `SUPER + TAB` abre
 el modo `window` de Rofi como selector visual; este modo permite seleccionar
 ventanas de otros workspaces. La selección entre workspaces sigue pendiente de
-prueba interactiva.
+prueba interactiva. Véase [Atajos de Hyprland](atajos/hyprland.md).
 
 Los atajos de grupos de ventanas están cargados: `SUPER + F1` alterna el grupo,
 `SUPER + ALT + LEFT/RIGHT` cambia de pestaña, sus variantes con `SHIFT`
