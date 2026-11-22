@@ -212,6 +212,14 @@ y las variantes con `SHIFT` reordenan. `SUPER + ALT + O` extrae una ventana y
 ventana extraída; desbloqueado, permite insertarla de nuevo.
 `hl.dsp.group.next()` también funcionó directamente.
 
+### Selector de archivos GTK
+
+El selector de archivos de `xdg-desktop-portal-gtk` tiene una regla específica
+para la clase `Xdg-desktop-portal-gtk` en
+[`modules/rules.lua`](../.config/hypr/modules/rules.lua). La ventana permanece
+flotante, con tamaño inicial de `900 × 1000` píxeles y centrada en el monitor
+actual. La comprobación interactiva reportada confirmó la posición, las
+dimensiones y el funcionamiento correcto de la ventana completa.
 
 ### WordReference
 
