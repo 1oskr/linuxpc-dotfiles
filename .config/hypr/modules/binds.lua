@@ -11,7 +11,6 @@ hl.bind(
 	{ description = "Seleccionar color" }
 )
 
-
 hl.bind(
     "SUPER + ALT + G",
     hl.dsp.exec_cmd("$HOME/.local/bin/screen-record-toggle"),
