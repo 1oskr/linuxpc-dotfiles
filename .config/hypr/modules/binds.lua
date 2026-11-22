@@ -97,6 +97,18 @@ for i = 1, 9 do
     )
 end
 
+hl.bind(
+    "SUPER + A",
+    hl.dsp.focus({ workspace = "r-1" }),
+    { description = "Ir al workspace anterior" }
+)
+
+hl.bind(
+    "SUPER + D",
+    hl.dsp.focus({ workspace = "r+1" }),
+    { description = "Ir al workspace siguiente" }
+)
+
 -- ALT + TAB anterior desactivado
 -- hl.bind(
 --     "ALT + TAB",

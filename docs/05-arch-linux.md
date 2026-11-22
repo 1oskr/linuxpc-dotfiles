@@ -129,6 +129,14 @@ workspace `2`. El estado se verificó con `hyprctl workspacerules` y
 `SUPER + 1..9` enfoca directamente el workspace indicado y `SUPER + SHIFT +
 1..9` mueve la ventana activa al workspace indicado y la sigue.
 
+`SUPER + A` enfoca el workspace anterior con
+`hl.dsp.focus({ workspace = "r-1" })`; `SUPER + D` enfoca el siguiente con
+`hl.dsp.focus({ workspace = "r+1" })`. El selector relativo `r` busca en el
+monitor actual, incluidos workspaces vacíos o aún inexistentes: cada monitor
+puede navegar su propia secuencia de workspaces sin cambiar la del otro.
+La configuración pasó `hyprland --verify-config`; ambos atajos se probaron
+interactivamente y funcionan correctamente con workspaces dinámicos.
+
 La navegación direccional usa `SUPER + LEFT/RIGHT/UP/DOWN` para enfocar la
 ventana en esa dirección. `SUPER + SHIFT + LEFT/RIGHT/UP/DOWN` mueve o reordena
 la ventana activa direccionalmente.
@@ -142,6 +150,9 @@ Atajos añadidos o modificados en `modules/binds.lua`:
 
 La configuración se verificó con `hyprland --verify-config`, con resultado
 correcto.
+
+`modules/rules.lua` ya no asigna workspaces fijos a VS Code, Kitty,
+ChatGPT ni Firefox.
 
 ### Control de salida de audio
 
@@ -176,13 +187,13 @@ auriculares como puerto activo; después cambió nuevamente a
 independiente. La utilidad se mantiene como unidad independiente y específica
 del hardware LinuxPC.
 
-Las reglas de aplicaciones colocan actualmente:
+**Registro histórico de P1-11:** las reglas de aplicaciones colocaban:
 
 - VS Code (`com.microsoft.VSCode`) en workspace `1`;
 - ChatGPT en workspace `2`;
 - Firefox en workspace `3`.
 
-Kitty no tiene una regla de workspace y está previsto que se abra en el
+Kitty no tenía una regla de workspace y estaba previsto que se abriera en el
 workspace actual. Se comprobó en runtime la colocación efectiva de VS Code,
 ChatGPT y Firefox, coincidiendo con los monitores asociados a esos workspaces.
 VS Code usó la clase real `com.microsoft.VSCode` después de cerrarlo y volver a
