@@ -155,8 +155,8 @@ Atajos añadidos o modificados en `modules/binds.lua`:
 La configuración se verificó con `hyprland --verify-config`, con resultado
 correcto.
 
-`modules/rules.lua` ya no asigna workspaces fijos a VS Code, Kitty,
-ChatGPT ni Firefox.
+`modules/rules.lua` ya no asigna workspaces fijos a VS Code, Kitty, ChatGPT ni
+Firefox. Las reglas de apariencia y del selector de archivos GTK permanecen.
 
 **Registro histórico de P1-11:** las reglas de aplicaciones colocaban:
 
