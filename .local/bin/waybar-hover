@@ -75,17 +75,17 @@ while sleep 0.06; do
                 $y >= .y and
                 $y < (.y + logical_height)
             ) |
-            "\(.name) \(.y)"
+            "\(.name) \(.x) \(.y) \((logical_width - 100) | round)"
         ' <<<"$monitors" |
         head -n 1
     )
 
     [[ -n "$monitor_data" ]] || continue
 
-    read -r monitor monitor_y <<<"$monitor_data"
+    read -r monitor monitor_x monitor_y monitor_right <<<"$monitor_data"
+    local_x=$((x - monitor_x))
     local_y=$((y - monitor_y))
-
-    if (( local_y <= 3 )); then
+    if (( local_y <= 3 && (local_x <= 100 || local_x >= monitor_right) )); then
         outside_since=0
 
         if [[ "$visible_monitor" != "$monitor" ]]; then
