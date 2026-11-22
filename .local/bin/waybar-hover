@@ -64,12 +64,16 @@ while sleep 0.06; do
 
     monitor_data=$(
         jq -r --argjson x "$x" --argjson y "$y" '
+            def logical_width:
+                (if (.transform % 2) == 1 then .height else .width end) / .scale;
+            def logical_height:
+                (if (.transform % 2) == 1 then .width else .height end) / .scale;
             .[] |
             select(
                 $x >= .x and
-                $x < (.x + .width) and
+                $x < (.x + logical_width) and
                 $y >= .y and
-                $y < (.y + .height)
+                $y < (.y + logical_height)
             ) |
             "\(.name) \(.y)"
         ' <<<"$monitors" |
