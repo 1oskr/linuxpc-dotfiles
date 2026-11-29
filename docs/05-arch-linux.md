@@ -247,6 +247,119 @@ Settings**, o directamente con `~/.local/bin/linuxpc-settings`. Para retirar
 solo este acceso gráfico, se pueden quitar los dos enlaces activos de
 `~/.local` sin alterar los selectores.
 
+#### Tipografía
+
+`SUPER + ALT + C` abre **LinuxPC Settings**. En **Tipografía → Tamaño de
+fuente**, usa los botones **−** y **+** para cambiar el tamaño general en
+pasos de 1 pt. El botón de deshacer de esa fila recupera 12 pt y **Aplicar**
+guarda el valor entre sesiones. La muestra cambia al editar la familia o el
+tamaño. Thunar y Kitty pueden usar el tamaño general o uno
+personalizado. Cada fila se puede restablecer por separado, y **Restablecer
+escritorio** recupera los valores de fábrica de esta parte del panel.
+**Aplicar** guarda la selección.
+
+| Ajuste | Predeterminado | Aplicación |
+|---|---|---|
+| Familia general | Google Sans Flex 9pt | GTK 3 y GTK 4 mediante GSettings y `settings.ini` |
+| Tamaño general | 12 pt | GTK 3 y GTK 4 |
+| Thunar | 16 pt | Regla `.thunar` en el CSS de GTK 3. Cerrar y volver a abrir Thunar, incluido su proceso en segundo plano si sigue activo |
+| Kitty | Tamaño general | Recarga de configuración en las ventanas abiertas. Si falla, usar `Ctrl+Mayús+F5`. La familia de terminal sigue siendo Google Sans Code |
+
+El panel actualiza su fuente al aplicar. Pavucontrol y Relojes de GNOME
+comparten el ajuste GTK. Si una aplicación GTK conserva la fuente anterior,
+vuelve a abrirla. Chromium toma su fuente de interfaz de GTK cuando usa
+esa integración. Cierra todas sus ventanas y vuelve a abrirlo tras aplicar el
+cambio. El tamaño y el zoom de páginas web se ajustan dentro del navegador.
+[Integración GTK de Chromium](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/ui/gtk/gtk_ui.cc)
+
+El tamaño en puntos controla el texto. El DPI lógico interviene en la
+conversión de puntos a píxeles y la escala de salida de Hyprland afecta a toda
+la interfaz de esa pantalla. Este control modifica la fuente GTK y deja el
+DPI, la resolución y la escala de salida tal como están. Las aplicaciones Qt,
+como VLC, siguen los ajustes de su plataforma o de la aplicación. VS Code,
+Obsidian y Discord también tienen sus propios ajustes de interfaz.
+[DPI en GTK](https://docs.gtk.org/gtk4/property.Settings.gtk-xft-dpi.html) · [Escalado en Qt](https://doc.qt.io/qt-6/highdpi.html)
+
+Se comprobó con un perfil temporal la apertura del panel en Hyprland, la
+vista previa, la aplicación asíncrona, la conservación del CSS ajeno a la
+tipografía, la recarga de fuente en una ventana abierta de Kitty y la
+persistencia al alternar ambos temas y abrir otro proceso. Las rutas y el flujo de
+materialización se describen en [Dotfiles y Git](07-dotfiles-git.md#tipografía).
+
+El 29 de noviembre de 2026 se comprobó que los dos `settings.ini`, GSettings
+y la preferencia persistente de LinuxPC guardan 12 pt. Oscar confirmó que
+reducir de 16 a 12 pt corrigió el tamaño excesivo en Chromium. El ajuste
+conservó el DPI y los modos y escalas de Hyprland.
+
+Los grupos desplegables **Firefox**, **Chromium** y **ChatGPT** tienen su propio botón
+**Aplicar**. El botón de restablecimiento de cada fila recupera el valor
+personal anterior al primer cambio del panel.
+
+| Grupo | Ajustes y valores personales al integrar el panel |
+|---|---|
+| Firefox · interfaz | Estilo original. El tamaño personalizado afecta al texto de pestañas, barra de direcciones y menús del navegador. |
+| Firefox · páginas | Predeterminado de 16 px y mínimo de 9 px para escritura occidental. El predeterminado afecta a páginas que usan el tamaño del navegador. |
+| Chromium · escala | Automática. Un porcentaje fijo cambia el tamaño de pestañas, menús y contenido dentro de Chromium. |
+| Chromium · páginas | Predeterminado de 16 px y mínimo de 0 px. El predeterminado afecta a páginas que usan el tamaño del navegador. |
+| ChatGPT | Tamaño base de 16 px y código de 16 px. El tamaño base se aplica a la interfaz y al texto que lo hereda. El código cambia en las vistas que usan su preferencia. |
+
+Cierra Firefox por completo antes de aplicar y vuelve a abrirlo después. El
+panel muestra el perfil que va a editar. Si hay varios perfiles abiertos,
+deja abierto únicamente el que deseas ajustar al identificarlo. El ajuste
+de interfaz requiere que Firefox tenga habilitadas sus hojas de estilo de
+perfil. Los selectores de interfaz pueden requerir ajustes tras una
+actualización de Firefox.
+
+Cierra Chromium por completo antes de pulsar **Aplicar** en su sección. La
+escala fija se aplica a Chromium y deja intacta la escala de Hyprland. El
+panel muestra el perfil que recibirá los tamaños de página. En Wayland se
+verificaron con un perfil temporal el factor de píxel de 1 al elegir 100 %,
+la lectura de una fuente web de 13 px y el restablecimiento.
+[Escala de dispositivo en Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/ui/display/display_switches.cc)
+
+Después de aplicar en ChatGPT, cierra la aplicación por completo y vuelve a
+abrirla. El texto de las conversaciones carece de un ajuste independiente
+verificado. Los controles de Firefox y ChatGPT usan píxeles de fuente y son
+independientes del zoom y del escalado.
+
+Se comprobó el panel con perfiles temporales, el cambio visible del tamaño
+del contenido web al arrancar Firefox con las preferencias guardadas y la
+lectura de los tamaños por el servidor incluido en ChatGPT. Las rutas y los
+valores de restablecimiento se describen en [Dotfiles y Git](07-dotfiles-git.md#tipografía).
+
+### Navegadores
+
+- **Firefox** es el navegador principal para universidad, Google Drive, IA
+  y navegación general. El 29 de noviembre de 2026 se confirmó que
+  `firefox.desktop` sigue asociado a HTTP, HTTPS y HTML. Surfshark es un
+  uso previsto. La inspección de los registros de extensiones de Firefox
+  no encontró una extensión de Surfshark instalada.
+- **Chromium** se conserva para YouTube y YouTube Music y recibe los
+  [atajos multimedia de Hyprland](#controles-multimedia).
+
+El 29 de noviembre se midieron simultáneamente cuatro sesiones durante
+10,02 s mientras reproducían el mismo título de YouTube. El PSS suma la
+memoria proporcional de cada navegador y sus subprocesos. Un 100 % de CPU
+equivale a un núcleo lógico.
+
+| Navegador | RAM PSS (MiB) | CPU media |
+|---|---:|---:|
+| Chromium | 965,92 | 35,33 % |
+| Brave | 1.024,92 | 39,52 % |
+| Zen | 1.382,78 | 25,85 % |
+| Firefox | 1.476,55 | 27,34 % |
+
+La muestra describe las sesiones, pestañas y perfiles abiertos en ese momento.
+La resolución del vídeo quedó sin verificar y los datos no constituyen un
+benchmark concluyente.
+
+Brave y Zen se descartaron por redundancia. El registro de Pacman confirmó
+la retirada de `brave-bin`, `zen-browser-bin` y `dbus-glib`, que había quedado
+huérfano tras la prueba. Se verificó la ausencia de `BraveSoftware` y `zen`
+en `~/.config/` y `~/.cache/`, y de `brave-bin` y `zen-browser-bin` en
+`~/.cache/yay/`. La limpieza anterior reportó aproximadamente 1,84 GiB
+recuperados. Los demás paquetes huérfanos quedaron fuera del alcance.
+
 ### WordReference
 
 WordReference permanece disponible como webapp independiente de Firefox. Su
@@ -360,10 +473,10 @@ definidas en la unidad versionada.
 Sung no está instalado y no tiene integración activa con Hyprland. El checkout
 `~/Sung` permanece conservado fuera del repositorio. Los cuatro atajos
 multimedia de [`modules/binds.lua`](../.config/hypr/modules/binds.lua)
-seleccionan Firefox mediante `playerctl --player=firefox`: `XF86AudioPlay`
-(`play-pause`), `XF86AudioNext` (`next`), `XF86AudioPrev` (`previous`) y
-`XF86AudioStop` (`stop`). Su funcionamiento requiere una instancia MPRIS de
-Firefox en el bus de sesión.
+seleccionan Chromium mediante `playerctl --player=chromium`. Las combinaciones
+y acciones se registran en [Atajos de Hyprland](atajos/hyprland.md#audio-y-multimedia).
+Chromium debe tener una sesión multimedia MPRIS activa. Las acciones de pista
+siguiente y anterior dependen de los controles publicados por la página.
 
 ### Waybar
 
@@ -561,8 +674,9 @@ se guarda fuera del repositorio en
 `${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc/theme-mode`, con `light` o
 `dark` como valores válidos. `theme-set` materializa GTK 3 y GTK 4 desde sus
 fuentes comunes y fragmentos de modo, y establece en GSettings
-`color-scheme` y `gtk-theme`. Papirus-Dark, Google Sans Flex y Bibata Modern
-Ice tamaño 24 permanecen comunes en los ajustes GTK.
+`color-scheme` y `gtk-theme`. Papirus-Dark y Bibata Modern Ice tamaño 24
+permanecen comunes en los ajustes GTK. La familia y el tamaño se obtienen
+de las preferencias de Tipografía.
 
 La integración actual cubre GTK 3, GTK 4, las dos claves GSettings indicadas,
 Kitty, Starship, Rofi, Mako y los cuatro colores del groupbar de Hyprland.
@@ -858,8 +972,8 @@ El orden debe mostrar `_ksi_precmd` antes de `_copy_last_output` y el
 portapapeles debe contener únicamente la línea de prueba. Después de `exec zsh`,
 una nueva salida debe dejar el portapapeles sin cambios.
 
-La función `ytm` fue retirada de forma intencional junto con las aplicaciones
-dedicadas de YouTube Music. Firefox es la vía mantenida para ese servicio.
+La función `ytm` fue retirada junto con las aplicaciones dedicadas de YouTube
+Music. La vía mantenida se define en [Navegadores](#navegadores).
 
 ## Scripts personales
 

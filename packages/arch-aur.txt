@@ -3,4 +3,3 @@ rustdesk-bin
 sunshine-bin
 visual-studio-code-bin
 yay
-ytmdesktop-bin

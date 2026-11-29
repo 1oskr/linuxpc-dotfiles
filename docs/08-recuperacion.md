@@ -227,6 +227,15 @@ ln -s ~/linuxpc-dotfiles/.config/hypr ~/.config/hypr
 
 ### Restaurar scripts individuales
 
+Para recuperar **LinuxPC Settings**, comprueba que el checkout contenga
+el ejecutable y los dos módulos descritos en [Tipografía](07-dotfiles-git.md#tipografía)
+antes de restaurar el enlace `~/.local/bin/linuxpc-settings`. Los perfiles
+de los navegadores y el estado personal del panel se recuperan por separado.
+Los paquetes requeridos figuran en el manifiesto oficial de Arch. Tras abrir
+el panel, confirma el tamaño guardado y su lectura en GTK 3 y GTK 4. Para
+reproducir la apariencia exacta restaura también las fuentes personales del
+[inventario de Arch](17-inventario-arch.md#dependencias-externas).
+
 El script de grabación se despliega mediante un enlace individual, preservando
 una copia independiente del contenido local, incluso si el archivo activo ya es
 un enlace simbólico:
@@ -313,6 +322,14 @@ done
 
 El respaldo de una máquina concreta no debe considerarse disponible durante
 una instalación nueva; debe crearse uno nuevo antes de sustituir archivos.
+
+## Recuperación de navegadores
+
+- Para recuperar la selección de navegadores, usa el
+  [inventario de Arch](17-inventario-arch.md#categorías-funcionales-y-tabla-principal).
+  El manifiesto oficial incluye Firefox y Chromium. Comprueba la aplicación
+  predeterminada con `gio mime x-scheme-handler/https` y reproduce una
+  muestra en Chromium para verificar los atajos multimedia.
 
 ## Recuperación ante errores en `/etc/fstab`
 

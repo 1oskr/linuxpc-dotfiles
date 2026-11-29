@@ -214,25 +214,25 @@ hl.bind(
 
 hl.bind(
     "XF86AudioPlay",
-    hl.dsp.exec_cmd("playerctl --player=firefox play-pause"),
+    hl.dsp.exec_cmd("playerctl --player=chromium play-pause"),
     { description = "Reproducir o pausar" }
 )
 
 hl.bind(
     "XF86AudioNext",
-    hl.dsp.exec_cmd("playerctl --player=firefox next"),
+    hl.dsp.exec_cmd("playerctl --player=chromium next"),
     { description = "Siguiente pista" }
 )
 
 hl.bind(
     "XF86AudioPrev",
-    hl.dsp.exec_cmd("playerctl --player=firefox previous"),
+    hl.dsp.exec_cmd("playerctl --player=chromium previous"),
     { description = "Pista anterior" }
 )
 
 hl.bind(
     "XF86AudioStop",
-    hl.dsp.exec_cmd("playerctl --player=firefox stop"),
+    hl.dsp.exec_cmd("playerctl --player=chromium stop"),
     { description = "Detener reproducción" }
 )
 

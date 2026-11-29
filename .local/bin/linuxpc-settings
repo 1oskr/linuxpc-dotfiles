@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 
-"""Acceso gráfico a los selectores existentes de LinuxPC."""
+"""Acceso gráfico a los selectores de LinuxPC."""
 
+import json
 import os
+import shutil
+import sys
+from configparser import Error as ConfigParserError
 from pathlib import Path
 
 import gi
@@ -10,7 +14,11 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
+
+sys.dont_write_bytecode = True
+import linuxpc_typography as typography
+import linuxpc_app_typography as app_typography
 
 
 SECTIONS = (
@@ -70,6 +78,8 @@ class LinuxPCSettings(Adw.Application):
                 group.add(row)
             page.add(group)
 
+        page.add(TypographyGroup())
+
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(Adw.HeaderBar())
         toolbar.set_content(page)
@@ -114,6 +124,295 @@ class LinuxPCSettings(Adw.Application):
         self.selector_running = False
         self.window.present()
         self.release()
+
+
+class TypographyGroup(Adw.PreferencesGroup):
+    def __init__(self):
+        super().__init__(title="Tipografía")
+        self.apps = {}
+        self.load_error = None
+        try:
+            values = typography.load()
+        except (OSError, ValueError) as error:
+            self.load_error = str(error)
+            values = typography.DEFAULTS
+
+        self.family = Gtk.FontDialogButton(dialog=Gtk.FontDialog(title="Familia tipográfica"))
+        self.family.set_level(Gtk.FontLevel.FAMILY)
+        family_row = Adw.ActionRow(title="Familia general")
+        family_row.add_suffix(self.family)
+        self.family.set_valign(Gtk.Align.CENTER)
+        family_row.add_suffix(self.reset_button(lambda: self.set_family(typography.DEFAULTS["family"])))
+        self.add(family_row)
+
+        self.size = self.size_control()
+        size_row = Adw.ActionRow(title="Tamaño de fuente", subtitle="Fuente general de la interfaz en puntos (pt)")
+        size_row.add_suffix(self.size)
+        size_row.add_suffix(self.reset_button(lambda: self.size.set_value(typography.DEFAULTS["size"])))
+        self.add(size_row)
+
+        self.preview = Gtk.Label(label="El rápido zorro marrón · 0123456789", wrap=True)
+        self.preview.set_margin_top(12)
+        self.preview.set_margin_bottom(12)
+        self.add(self.preview)
+        self.family.connect("notify::font-desc", self.update_preview)
+        self.size.connect("value-changed", self.update_preview)
+
+        for key, title, subtitle, executable in (
+            ("thunar", "Thunar", "Cambiar el ajuste individual requiere reabrir Thunar", "thunar"),
+            ("kitty", "Kitty", "Texto de la terminal · Google Sans Code", "kitty"),
+        ):
+            if not shutil.which(executable):
+                continue
+            row = Adw.ActionRow(title=title, subtitle=subtitle)
+            mode = Gtk.DropDown.new_from_strings(["Usar tamaño general", "Personalizado"])
+            mode.set_valign(Gtk.Align.CENTER)
+            size = self.size_control()
+            mode.connect("notify::selected", self.update_app_size, size)
+            row.add_suffix(mode)
+            row.add_suffix(size)
+            row.add_suffix(self.reset_button(lambda key=key: self.set_app(key, typography.DEFAULTS[key])))
+            self.apps[key] = (mode, size)
+            self.add(row)
+
+        limits = Adw.ActionRow(
+            title="Compatibilidad",
+            subtitle="Pavucontrol y Relojes de GNOME comparten el ajuste GTK. "
+                     "VLC, VS Code, Obsidian y Discord no tienen un ajuste de interfaz en este panel.",
+        )
+        self.add(limits)
+
+        for app, title in (("firefox", "Firefox"), ("chromium", "Chromium"), ("chatgpt", "ChatGPT")):
+            if shutil.which(app):
+                self.add(AppTypographyRow(app, title))
+
+        actions = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        actions.set_margin_top(12)
+        reset = Gtk.Button(label="Restablecer escritorio")
+        reset.connect("clicked", lambda _button: self.set_values(typography.DEFAULTS))
+        actions.append(reset)
+        self.save = Gtk.Button(label="Aplicar")
+        self.save.add_css_class("suggested-action")
+        self.save.connect("clicked", self.apply)
+        actions.append(self.save)
+        self.add(actions)
+        self.status = Gtk.Label(wrap=True, xalign=0, selectable=True)
+        self.status.set_margin_top(6)
+        self.add(self.status)
+        self.set_values(values)
+        if self.load_error:
+            self.status.set_label(f"No se pudieron leer las preferencias. Puedes restablecerlas y aplicar. {self.load_error}")
+
+    @staticmethod
+    def reset_button(reset):
+        button = Gtk.Button(icon_name="edit-undo-symbolic", valign=Gtk.Align.CENTER)
+        button.set_tooltip_text("Restablecer valor predeterminado")
+        button.connect("clicked", lambda _button: reset())
+        return button
+
+    @staticmethod
+    def size_control():
+        spin = Gtk.SpinButton.new_with_range(typography.MIN_SIZE, typography.MAX_SIZE, 1)
+        spin.set_valign(Gtk.Align.CENTER)
+        spin.set_numeric(True)
+        return spin
+
+    def set_family(self, family):
+        description = Pango.FontDescription()
+        description.set_family(family)
+        self.family.set_font_desc(description)
+
+    def set_values(self, values):
+        self.values = values.copy()
+        self.set_family(values["family"])
+        self.size.set_value(values["size"])
+        for key in self.apps:
+            self.set_app(key, values[key])
+
+    def set_app(self, key, value):
+        mode, size = self.apps[key]
+        size.set_value(value if value is not None else self.size.get_value_as_int())
+        mode.set_selected(int(value is not None))
+        self.update_app_size(mode, None, size)
+
+    def update_app_size(self, mode, _property, size):
+        custom = mode.get_selected() == 1
+        if not custom:
+            size.set_value(self.size.get_value_as_int())
+        size.set_sensitive(custom)
+
+    def update_preview(self, *_args):
+        description = self.family.get_font_desc().copy()
+        description.set_size(self.size.get_value_as_int() * Pango.SCALE)
+        attributes = Pango.AttrList()
+        attributes.insert(Pango.attr_font_desc_new(description))
+        self.preview.set_attributes(attributes)
+        for mode, size in self.apps.values():
+            if mode.get_selected() == 0:
+                size.set_value(self.size.get_value_as_int())
+
+    def apply(self, _button):
+        self.size.update()
+        values = self.values | {
+            "family": self.family.get_font_desc().get_family(),
+            "size": self.size.get_value_as_int(),
+        }
+        for key, (mode, size) in self.apps.items():
+            size.update()
+            values[key] = size.get_value_as_int() if mode.get_selected() == 1 else None
+
+        helper = Path(__file__).resolve().with_name("linuxpc_typography.py")
+        try:
+            process = Gio.Subprocess.new(
+                [sys.executable, str(helper), "apply", json.dumps(values)],
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
+            )
+        except GLib.Error as error:
+            self.status.set_label(f"No se pudo abrir el configurador: {error.message}")
+            return
+        self.set_sensitive(False)
+        self.status.set_label("Aplicando…")
+        process.communicate_utf8_async(None, None, self.apply_finished, values)
+
+    def apply_finished(self, process, result, values):
+        self.set_sensitive(True)
+        try:
+            _ok, output, errors = process.communicate_utf8_finish(result)
+        except GLib.Error as error:
+            self.status.set_label(f"No se pudieron aplicar los cambios: {error.message}")
+            return
+        if not process.get_successful():
+            self.status.set_label(errors.strip() or "No se pudieron aplicar los cambios.")
+            return
+        self.values = values
+        font = typography.font_name(values)
+        Gtk.Settings.get_default().set_property("gtk-font-name", font)
+        details = output.strip()
+        self.status.set_label(f"Tipografía aplicada. {details}" if details else "Tipografía aplicada.")
+
+
+class AppTypographyRow(Adw.ExpanderRow):
+    LABELS = {
+        "firefox": {
+            "interface": ("Tamaño de interfaz", "Pestañas, barra de direcciones y menús · 0 conserva el estilo original"),
+            "page": ("Tamaño predeterminado de páginas", "Escritura occidental · páginas que usan el tamaño del navegador"),
+            "minimum": ("Tamaño mínimo de páginas", "Escritura occidental · 0 desactiva el mínimo"),
+        },
+        "chromium": {
+            "scale": ("Escala de Chromium", "Pestañas, menús y contenido · Automática sigue la escala de pantalla"),
+            "page": ("Tamaño predeterminado de páginas", "Páginas que usan el tamaño del navegador"),
+            "minimum": ("Tamaño mínimo de páginas", "0 desactiva el mínimo"),
+        },
+        "chatgpt": {
+            "base": ("Tamaño base", "Texto de interfaz y texto que hereda el tamaño base"),
+            "code": ("Tamaño del código", "Texto de código en las vistas que usan esta preferencia"),
+        },
+    }
+
+    def __init__(self, app, title):
+        super().__init__(title=title)
+        self.app = app
+        self.app_title = title
+        self.controls = {}
+        self.status = Adw.ActionRow()
+        self.status.set_title("Estado")
+        self.status.set_subtitle_selectable(True)
+        try:
+            self.snapshot = app_typography.inspect(app)
+        except (OSError, ValueError, ConfigParserError) as error:
+            self.set_subtitle(str(error))
+            self.set_enable_expansion(False)
+            return
+
+        self.set_subtitle(
+            f"Perfil {Path(self.snapshot['target']).name} · requiere reiniciar {title}"
+            if app in {"firefox", "chromium"} else "Requiere reiniciar ChatGPT por completo"
+        )
+        for key, (label, description) in self.LABELS[app].items():
+            row = Adw.ActionRow(title=label, subtitle=description if key == "scale" else f"px · {description}")
+            if not self.snapshot["editable"][key]:
+                row.set_subtitle(
+                    "Activa las hojas de estilo de perfil en Firefox para usar este ajuste."
+                    if key == "interface" else "Este perfil administra el valor fuera del panel."
+                )
+                self.add_row(row)
+                continue
+            value = self.snapshot["values"][key]
+            if key == "scale":
+                choices = ["Automática" if not size else f"{size} %" for size in app_typography.CHROMIUM_SCALES]
+                control = Gtk.DropDown.new_from_strings(choices)
+                control.set_selected(app_typography.CHROMIUM_SCALES.index(value))
+            else:
+                control = Gtk.SpinButton.new_with_range(*app_typography.RANGES[app][key], 1)
+                control.set_numeric(True)
+                control.set_value(value)
+            control.set_valign(Gtk.Align.CENTER)
+            row.add_suffix(control)
+            row.add_suffix(TypographyGroup.reset_button(lambda key=key: self.reset(key)))
+            self.controls[key] = control
+            self.add_row(row)
+
+        self.apply_button = Gtk.Button(label="Aplicar", valign=Gtk.Align.CENTER)
+        self.apply_button.add_css_class("suggested-action")
+        self.apply_button.connect("clicked", self.apply)
+        self.apply_button.set_sensitive(bool(self.controls))
+        self.status.set_title(f"Aplicar a {title}")
+        self.status.set_subtitle(
+            f"Cierra {title} por completo antes de aplicar los cambios." if app in {"firefox", "chromium"}
+            else "Reinicia ChatGPT después de aplicar los cambios."
+        )
+        self.status.add_suffix(self.apply_button)
+        self.add_row(self.status)
+
+    def reset(self, key):
+        control = self.controls[key]
+        value = self.snapshot["original"][key]
+        if key == "scale":
+            control.set_selected(app_typography.CHROMIUM_SCALES.index(value))
+        else:
+            control.set_value(value)
+
+    def apply(self, _button):
+        changes = {}
+        for key, control in self.controls.items():
+            if key == "scale":
+                value = app_typography.CHROMIUM_SCALES[control.get_selected()]
+            else:
+                control.update()
+                value = control.get_value_as_int()
+            if value != self.snapshot["values"][key]:
+                changes[key] = value
+        if not changes:
+            self.status.set_subtitle("Los tamaños coinciden con los valores guardados.")
+            return
+        helper = Path(__file__).resolve().with_name("linuxpc_app_typography.py")
+        try:
+            process = Gio.Subprocess.new(
+                [sys.executable, str(helper), self.app, self.snapshot["target"], json.dumps(changes)],
+                Gio.SubprocessFlags.STDERR_PIPE,
+            )
+        except GLib.Error as error:
+            self.status.set_subtitle(error.message)
+            return
+        self.set_sensitive(False)
+        self.status.set_subtitle("Guardando…")
+        process.communicate_utf8_async(None, None, self.apply_finished)
+
+    def apply_finished(self, process, result):
+        self.set_sensitive(True)
+        try:
+            _ok, _output, errors = process.communicate_utf8_finish(result)
+            if not process.get_successful():
+                self.status.set_subtitle(errors.strip() or "No se pudieron guardar los cambios.")
+                return
+            self.snapshot = app_typography.inspect(self.app)
+        except (GLib.Error, OSError, ValueError, ConfigParserError) as error:
+            self.status.set_subtitle(str(error))
+            return
+        self.status.set_subtitle(
+            f"Guardado. Abre {self.app_title} para aplicar los cambios."
+            if self.app in {"firefox", "chromium"} else "Guardado. Cierra ChatGPT por completo y vuelve a abrirlo."
+        )
 
 
 if __name__ == "__main__":

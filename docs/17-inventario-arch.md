@@ -90,7 +90,7 @@ y `zsh`.
 `texlive-fontsrecommended`, `texlive-langspanish`, `texlive-latex`,
 `texlive-latexextra`, `texlive-latexrecommended`, `texlive-mathscience`,
 `tree`, `ttf-jetbrains-mono-nerd`, `unarchiver`, `unzip`,
-`visual-studio-code-bin`, `vlc`, `wget`, `wimlib`, `ytmdesktop-bin`,
+`visual-studio-code-bin`, `vlc`, `wget`, `wimlib`,
 `zathura`, `zathura-pdf-mupdf`, `zip` y `zoxide`.
 
 ### Pendientes de decisión
@@ -107,9 +107,10 @@ una decisión que justifique conservarlo. `snappy-switcher` también queda
 excluido: sus atajos fueron sustituidos por Hyprland y Rofi, y el paquete ya no
 está instalado. Durante P1-03 se había clasificado como requerido; esa decisión
 histórica quedó superada. Esta clasificación no ejecuta cambios en el sistema.
+`ytmdesktop-bin` se retiró al consolidar el uso de Chromium para YouTube Music.
 
 La clasificación de los 117 explícitos observados en P1-03 suma ahora 49
-requeridos, 50 opcionales aceptados, 16 pendientes y 2 excluidos. Las cifras de
+requeridos, 49 opcionales aceptados, 16 pendientes y 3 excluidos. Las cifras de
 la observación original se conservan arriba como evidencia histórica.
 
 La brecha declarativa quedó resuelta: [`packages/arch-aur.txt`](../packages/arch-aur.txt)
@@ -159,7 +160,7 @@ fue retirada; ya no justifica una dependencia directa en este inventario.
 | `pavucontrol`, `vlc`, `vlc-plugin-ffmpeg` | Pacman | Audio y multimedia | Control y reproducción multimedia; el plugin aporta códecs y demux FFmpeg a VLC | Opcional aceptado | Uso personal; VLC es el abridor de vídeos de Yazi | `pacman -Qn vlc-plugin-ffmpeg` y `pacman -Q` |
 | `qt5-wayland`, `qt6-wayland`, `xdg-desktop-portal-hyprland` | Pacman | Entorno gráfico | Compatibilidad Wayland y portal del escritorio | Requerido | Aplicaciones gráficas y Hyprland | `pacman -Q` |
 | `orchis-theme`, `papirus-icon-theme`, `ttf-meslo-nerd` | Pacman | Entorno gráfico | Recursos referenciados por GTK, Kitty y el escritorio | Requerido | Dotfiles gráficos | `pacman -Q` e inspección de rutas |
-| `python`, `python-gobject`, `gtk4`, `libadwaita` | Pacman | Entorno gráfico | Interfaz GTK4 de LinuxPC Settings | Requerido | `.local/bin/linuxpc-settings` | `pacman -Q`, importación de PyGObject y apertura e interacción confirmadas por Oscar |
+| `python`, `python-gobject`, `gtk4`, `libadwaita`, `gsettings-desktop-schemas` | Pacman | Entorno gráfico | Panel GTK4 y esquema GSettings para guardar la fuente | Requerido | `.local/bin/linuxpc-settings` y módulos de tipografía | `pacman -Q`, importación de PyGObject y prueba del panel |
 | `ttf-jetbrains-mono-nerd`, `mesa-utils` | Pacman | Entorno gráfico | Fuente alternativa y diagnóstico gráfico | Opcional aceptado | Escritorio | `pacman -Q` |
 | `hyprland`, `hyprcursor`, `hypridle`, `hyprlock`, `hyprpaper`, `hyprpicker`, `hyprshot`, `hyprsunset`, `waybar`, `rofi`, `lxsession`, `mako` | Pacman | Hyprland y sesión | Compositor, bloqueo e inactividad, fondos, captura y congelamiento de selección, barra, lanzador, notificaciones y agente PolicyKit usado | Requerido | `.config/hypr/`, `.config/mako/`, `.config/waybar/` y `cursor-selector` | `pacman -Q`, `command -v` y prueba funcional |
 | `cliphist`, `wl-clipboard`, `grim`, `slurp`, `satty`, `jq` | Pacman | Hyprland y sesión | Portapapeles, capturas y scripts activos | Requerido | Dotfiles y `.local/bin/` | `pacman -Q`, `command -v` y prueba funcional |
@@ -171,9 +172,10 @@ fue retirada; ya no justifica una dependencia directa en este inventario.
 | `base-devel`, `git` | Pacman | Desarrollo | Construcción AUR y control de versiones | Requerido | Repositorio y Yay | `pacman -Q` |
 | `visual-studio-code-bin` | AUR/Yay | Desarrollo | Edición y trabajo remoto documentados | Opcional aceptado | Desarrollo | `pacman -Q visual-studio-code-bin` |
 | `firefox`, localización y extensión empaquetada | Pacman | Estudio y productividad | Navegación principal con idioma y bloqueo de contenido | Opcional aceptado | Uso personal | `pacman -Q` |
+| `chromium` | Pacman, `extra` | Navegación y multimedia | [YouTube y YouTube Music](05-arch-linux.md#navegadores) | Opcional aceptado | Uso personal y atajos multimedia | `pacman -Qn chromium` |
 | LibreOffice y localización | Pacman | Estudio y productividad | Suite ofimática documentada | Opcional aceptado | Estudio y trabajo | `pacman -Q` |
 | Colecciones `texlive-*`, Zathura y backend PDF | Pacman | Estudio y productividad | Flujo LaTeX y lectura de PDF | Opcional aceptado | Estudio | `pacman -Q` y compilación/lectura de muestra |
-| `discord`, `ytmdesktop-bin` | Pacman y AUR/Yay | Estudio y productividad | Comunicación y multimedia personal | Opcional aceptado | Funciones de `.zshrc` y uso personal | `pacman -Q` y `command -v` |
+| `discord` | Pacman | Estudio y productividad | Comunicación personal | Opcional aceptado | Funciones de `.zshrc` y uso personal | `pacman -Q` y `command -v` |
 | `nemo`, `nemo-fileroller`, `ffmpegthumbnailer`, `unarchiver` | Pacman | Estudio y productividad | Gestión gráfica y previsualización de archivos | Opcional aceptado | Escritorio | `pacman -Q` |
 | `7zip`, `unzip`, `zip` | Pacman | Recuperación | Lectura y creación de archivos usados en transferencias y restauración | Opcional aceptado | Recuperación y datos | `pacman -Q` |
 | `snapper`, `snap-pac` | Pacman | Recuperación | Snapshots y registro automático asociado a Pacman | Requerido | Recuperación | `pacman -Q` y prueba controlada |
@@ -184,8 +186,10 @@ fue retirada; ya no justifica una dependencia directa en este inventario.
 | `org.waywallen.waywallen` | Flatpak, alcance `system` | Flatpaks | Aplicación Waywallen aceptada; su integración AUR sigue pendiente | Opcional aceptado | Flujo de wallpapers | `flatpak info --system` |
 | `yay` | AUR/Yay | Paquetes AUR | Gestión reproducible de paquetes AUR aceptados | Requerido | Inventario AUR | `pacman -Q yay` y `command -v yay` |
 
-Los paquetes requeridos y opcionales aceptados aparecen en las listas
-procesables. Los grupos no sustituyen el detalle de pertenencia de esas listas.
+Las listas procesables conservan el detalle de pertenencia. El manifiesto
+oficial incluye Firefox y Chromium. `ytmdesktop-bin`, Brave y Zen quedaron
+fuera del conjunto aceptado tras la
+[prueba de navegadores](05-arch-linux.md#navegadores).
 
 ## Servicios y componentes esperados
 
@@ -217,7 +221,7 @@ queda registrada en el inventario completado de P1-04.
 |---|---|---|---|---|
 | Codex standalone | Oscar | Instalación bajo `~/.codex/packages/standalone/current` y enlace en `~/.local/bin/codex` | `readlink ~/.local/bin/codex` y `codex --version` | Reinstalar Codex; el procedimiento declarativo permanece pendiente |
 | Parche local de Matuwall | Oscar | Destino del módulo Python descubierto por `.local/bin/matuwall-linuxpc-patch`; respaldo bajo `~/.local/share/linuxpc-backups/matuwall` | `matuwall-linuxpc-patch status` | `matuwall-linuxpc-patch restore`; automatización pendiente en P2-01 |
-| Fuente Google Sans Flex | Oscar | `~/.local/share/fonts/google-sans-flex/GoogleSansFlex[GRAD,ROND,opsz,slnt,wdth,wght].ttf`; usada por GTK 3/4 | `fc-match 'Google Sans Flex'`; `pacman -Qo <archivo>` no encuentra paquete propietario | Procedencia y procedimiento de reconstrucción todavía no documentados; brecha de reproducibilidad |
+| Google Sans Flex 9pt y Google Sans Code | Oscar | `~/.local/share/fonts/google-sans-flex/` para GTK 3/4 y `~/.local/share/fonts/google-sans-code/` para Kitty | `fc-match 'Google Sans Flex 9pt'` y `fc-match 'Google Sans Code'` | Restaurar ambas carpetas desde una copia personal para conservar las familias exactas. El checkout no contiene los archivos de fuente. |
 | Temas Oreo XCursor y temas Hyprcursor convertidos | Oscar | `~/.local/share/icons`; cada tema Hyprcursor contiene `manifest.hl` | Inspección de las rutas y del manifest usados por `cursor-selector` | Pendiente: no hay fuentes ni procedimiento de reconstrucción verificados; su disponibilidad no está completamente reproducida |
 
 No se detectaron aplicaciones de usuario administradas por Pipx, npm, Cargo o

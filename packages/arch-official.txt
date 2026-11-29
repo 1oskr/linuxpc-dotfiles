@@ -8,6 +8,7 @@ btop
 btrfs-assistant
 btrfs-progs
 chafa
+chromium
 cliphist
 coreutils
 ddrescue
@@ -30,6 +31,8 @@ grep
 grim
 grub
 grub-btrfs
+gsettings-desktop-schemas
+gtk4
 hyprland
 hyprpaper
 hyprshot
@@ -38,6 +41,7 @@ inetutils
 jq
 kitty
 less
+libadwaita
 libnotify
 libreoffice-still
 libreoffice-still-es
@@ -63,6 +67,7 @@ pipewire-pulse
 playerctl
 procps-ng
 python
+python-gobject
 qt5-wayland
 qt6-wayland
 rclone

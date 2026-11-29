@@ -71,6 +71,12 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc"
 state_file="$state_dir/theme-mode"
 hyprland_live_applied=0
 
+# Serialize GTK materialization with the typography selector.
+mkdir -p "$state_dir"
+exec {appearance_lock}>"$state_dir/appearance.lock"
+flock -x "$appearance_lock"
+gtk_font="$(PYTHONDONTWRITEBYTECODE=1 python3 "$repo_root/.local/bin/linuxpc_typography.py" font --fallback)"
+
 require_file() {
     local file="$1"
 
@@ -89,15 +95,25 @@ require_directory() {
     }
 }
 
+render_settings() {
+    local line
+
+    printf '[Settings]\n'
+    while IFS= read -r line; do
+        case "$line" in
+            gtk-font-name=*) printf 'gtk-font-name=%s\n' "$gtk_font" ;;
+            *) printf '%s\n' "$line" ;;
+        esac
+    done < "$1"
+    cat "$2"
+}
+
 settings_match() {
     local destination="$1"
     local common="$2"
     local theme="$3"
 
-    [[ -f "$destination" ]] && cmp -s "$destination" <(
-        printf '[Settings]\n'
-        cat "$common" "$theme"
-    )
+    [[ -f "$destination" ]] && cmp -s "$destination" <(render_settings "$common" "$theme")
 }
 
 materialize_settings() {
@@ -112,10 +128,7 @@ materialize_settings() {
     temporary="$(mktemp "$directory/.settings.ini.XXXXXX")"
     trap 'rm -f "$temporary"' RETURN
 
-    {
-        printf '[Settings]\n'
-        cat "$common" "$theme"
-    } > "$temporary"
+    render_settings "$common" "$theme" > "$temporary"
     mv "$temporary" "$destination"
     trap - RETURN
 }

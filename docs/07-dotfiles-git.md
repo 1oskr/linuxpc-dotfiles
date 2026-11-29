@@ -276,6 +276,66 @@ groupbar por modo y su presentación se validó visualmente en light y dark.
 Waybar queda fuera deliberadamente: mantiene siempre su estilo negro y no forma
 parte de `theme-set`. Firefox y VS Code tampoco forman parte de este selector.
 
+
+### Tipografía
+
+El panel delega la persistencia a `.local/bin/linuxpc_typography.py`, junto
+al ejecutable `linuxpc-settings`. Los valores de fábrica están definidos en
+ese módulo. El panel y `theme-set` lo cargan desde el checkout. Para
+restaurar el panel, conserva `.local/bin/linuxpc_typography.py` y
+`.local/bin/linuxpc_app_typography.py` junto a `.local/bin/linuxpc-settings`
+en el checkout. Los módulos se resuelven junto al ejecutable, por lo que
+basta el enlace individual al panel.
+
+La selección confirmada se guarda en
+`${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc/typography.json`. El bloqueo
+`appearance.lock`, en el mismo directorio, serializa las escrituras de
+tipografía y tema. `theme-set` lee la selección y conserva la fuente al
+regenerar ambos `settings.ini`. Si falta el archivo de preferencias, está
+incompleto o contiene JSON inválido, el selector de tema usa la fuente
+predeterminada. El archivo de preferencias se conserva para poder repararlo
+desde el panel.
+
+En `${XDG_CONFIG_HOME:-$HOME/.config}`, el ayudante mantiene el bloque
+identificado de Thunar en `gtk-3.0/gtk.css` y genera `kitty/typography.conf`.
+Al aplicar por primera vez migra la regla local de Thunar de 16 pt que
+solo declara `font-size`. El resto del CSS se conserva. Kitty carga el
+fragmento mediante el `globinclude` opcional de su `kitty.conf`
+versionado. Los archivos generados y el estado de usuario se mantienen
+fuera de Git.
+
+
+Firefox, Chromium y ChatGPT delegan la persistencia a
+`.local/bin/linuxpc_app_typography.py`. Los valores personales previos a la
+primera escritura de cada ajuste quedan en
+`${XDG_STATE_HOME:-$HOME/.local/state}/linuxpc/app-typography-originals.json`,
+identificados por perfil o archivo de configuración, salvo la escala global
+de Chromium.
+
+- Firefox identifica el perfil abierto cuando puede comprobar su proceso. Si
+  está cerrado, usa el perfil registrado que se abrió más recientemente y
+  muestra su nombre en el panel. La escritura requiere que el perfil esté
+  cerrado y adquiere su bloqueo. Actualiza las dos preferencias occidentales
+  de tamaño de contenido en `prefs.js` y su bloque de interfaz en
+  `chrome/userChrome.css`. Respeta las preferencias definidas por `user.js`,
+  el resto de `userChrome.css` y `userContent.css`.
+- Chromium escribe los tamaños de página en `Preferences` del último
+  perfil usado, con `Default` como alternativa. La escala se guarda como
+  `--force-device-scale-factor` en un bloque de `chromium-flags.conf`.
+  **Automática** retira ese bloque. El valor de restablecimiento se comparte
+  entre todos los perfiles. Si el registro antiguo contiene varios valores,
+  se recupera Automática cuando ya constaba como valor original.
+  El panel conserva las demás opciones de
+  inicio y deshabilita el control de escala si ya existe una opción
+  equivalente fuera del bloque. Chromium debe estar cerrado para guardar.
+- ChatGPT guarda únicamente `sansFontSize` y `codeFontSize` bajo
+  `[desktop]` en `${CODEX_HOME:-$HOME/.codex}/config.toml`. El archivo sigue
+  siendo la fuente de verdad para los ajustes de ChatGPT.
+
+Los grupos por aplicación escriben en la configuración de usuario. El cambio de tema opera
+sobre los ajustes del escritorio y las actualizaciones de paquetes conservan
+las preferencias mientras se mantengan esos perfiles.
+
 ## Archivos que no deben subirse
 
 Las reglas completas de inclusión y exclusión están en

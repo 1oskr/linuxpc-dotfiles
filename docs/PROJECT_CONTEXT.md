@@ -191,6 +191,11 @@ Las decisiones de largo plazo deben revisarse periódicamente para comprobar que
 
 ## Historial de decisiones importantes
 
+El 29 de noviembre de 2026 se acordó mantener Firefox como navegador
+principal y dedicar Chromium a YouTube y YouTube Music. Brave y Zen se
+retiraron por redundancia. La [decisión de uso y su evidencia](05-arch-linux.md#navegadores)
+recoge la prueba y el estado de Surfshark.
+
 Las decisiones importantes forman parte del conocimiento permanente de LinuxPC. Su registro debe conservar el contexto en el que fueron adoptadas, la motivación que las originó, las alternativas consideradas y las consecuencias previstas, de manera que el resultado pueda interpretarse junto con el razonamiento que lo sustenta.
 
 El historial debe permitir comprender por qué la arquitectura evolucionó de una determinada manera y proporcionar una referencia para futuras modificaciones, revisiones y procesos de recuperación. Conservar el razonamiento de una decisión es tan importante como conservar su resultado, ya que permite evaluar sus supuestos y reconocer las condiciones bajo las cuales mantiene su validez.

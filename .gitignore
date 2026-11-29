@@ -17,3 +17,6 @@ secrets/
 *.bak
 *.backup
 *.log
+
+# Tipografía de Kitty generada desde LinuxPC Settings
+/.config/kitty/typography.conf

@@ -150,12 +150,13 @@ La prueba funcional y el comportamiento de los grupos están descritos en
 | `XF86AudioRaiseVolume` | Subir volumen | `wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+` | Registrado; acción identificada; pendiente | Limita el volumen máximo a 1.0. |
 | `XF86AudioLowerVolume` | Bajar volumen | `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-` | Registrado; acción identificada; pendiente | Ajusta el sink de audio predeterminado. |
 | `XF86AudioMute` | Silenciar audio | `wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle` | Registrado; acción identificada; pendiente | Alterna el silenciamiento del sink predeterminado. |
-| `XF86AudioPlay` | Reproducir o pausar | `playerctl --player=firefox play-pause` | Registrado; acción identificada; pendiente | Requiere Firefox abierto en el mismo bus de sesión. |
-| `XF86AudioNext` | Siguiente pista | `playerctl --player=firefox next` | Registrado; acción identificada; pendiente | Requiere Firefox abierto en el mismo bus de sesión. |
-| `XF86AudioPrev` | Pista anterior | `playerctl --player=firefox previous` | Registrado; acción identificada; pendiente | Requiere Firefox abierto en el mismo bus de sesión. |
-| `XF86AudioStop` | Detener reproducción | `playerctl --player=firefox stop` | Registrado; acción identificada; pendiente | Requiere Firefox abierto en el mismo bus de sesión. |
+| `XF86AudioPlay` | Reproducir o pausar | `playerctl --player=chromium play-pause` | Registrado; comando verificado por MPRIS | Requiere una sesión multimedia de Chromium. |
+| `XF86AudioNext` | Siguiente pista | `playerctl --player=chromium next` | Registrado; comando verificado por MPRIS | Requiere que la página publique la acción. |
+| `XF86AudioPrev` | Pista anterior | `playerctl --player=chromium previous` | Registrado; comando verificado por MPRIS | Requiere que la página publique la acción. |
+| `XF86AudioStop` | Detener reproducción | `playerctl --player=chromium stop` | Registrado; comando verificado por MPRIS | Requiere una sesión multimedia de Chromium. |
 
-Firefox es el destino configurado para estos cuatro controles MPRIS.
+Se confirmó el registro de las cuatro teclas en Hyprland tras recargar y
+la recepción de los comandos en una página multimedia de prueba de Chromium.
 
 ## Apariencia y utilidades
 
