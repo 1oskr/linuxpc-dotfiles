@@ -421,8 +421,9 @@ interactivamente. La cancelación de la selección continúa pendiente de prueba
 
 ### Ciclo de vida de la sesión Hyprland
 
-En `hyprland.start`, Hyprland inicia `hyprland-session.target`; en
-`hyprland.shutdown` lo detiene de forma bloqueante antes de terminar.
+Hyprland 0.57 inicia `hyprland-session.target` desde su integración nativa
+con systemd. El módulo `autostart.lua` conserva las llamadas de inicio en
+`hyprland.start` y de parada bloqueante en `hyprland.shutdown`.
 `graphical-session.target` representa el grupo systemd de la sesión gráfica.
 
 Matuwall es gestionado por `matuwall.service`, que pertenece a
@@ -555,6 +556,70 @@ Los dos procesos `wl-paste` almacenan texto e imágenes en ClipHist mediante
 `cliphist-rofi`. `copysalida` permanece desactivado por defecto para no inundar
 el historial. El historial se limpia al iniciar y cerrar la sesión Hyprland,
 por lo que su contenido es estado efímero.
+
+#### KDE Connect
+
+El paquete oficial `kdeconnect` forma parte de `packages/arch-official.txt`.
+`kdeconnectd.service` inicia el daemon de KDE Connect con
+`hyprland-session.target` y lo detiene al parar ese target. El descriptor
+D-Bus de usuario dirige `org.kde.kdeconnect` a la misma unidad, que requiere
+una sesión gráfica activa. El inicio de sesión solo ejecuta el daemon.
+`xdg-desktop-autostart.target` queda inactivo. ClipHist sigue registrando los
+tipos de portapapeles que ya observaba.
+
+Oscar verificó texto e imágenes en ambos sentidos entre Arch y macOS y
+reconexión automática. También verificó texto en ambos sentidos entre Arch
+y el iPhone y el iPad mediante el Mac como puente de Universal Clipboard.
+Se observó un fallo inicial hacia el iPad.
+
+Para desplegar desde la raíz del checkout con el paquete instalado:
+
+```bash
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services"
+ln -s "$PWD/.local/share/dbus-1/services/org.kde.kdeconnect.service" \
+    "${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services/org.kde.kdeconnect.service"
+systemctl --user enable "$PWD/.config/systemd/user/kdeconnectd.service"
+busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig
+```
+
+Si el daemon ya estaba activo por D-Bus, detén primero su unidad anterior,
+identificada con `busctl --user status org.kde.kdeconnect`, antes de iniciar
+`kdeconnectd.service` en la sesión actual con
+`systemctl --user start kdeconnectd.service`.
+
+Para revertir, deshabilita y detén `kdeconnectd.service`, retira el enlace del
+descriptor D-Bus de usuario y ejecuta de nuevo `ReloadConfig`. El paquete
+recupera su activación D-Bus bajo demanda con los emparejamientos existentes.
+
+En la sesión activa se comprobó que tanto el target como la activación
+D-Bus arrancan la misma unidad, con un solo proceso, sin ventana y con el
+emparejamiento y las preferencias conservados. También se probó la reversión
+a la activación D-Bus del paquete y se reaplicó la integración. Queda pendiente
+observar un cierre completo de Hyprland.
+
+Tras reiniciar Arch, se observó que KDE Connect arrancó antes de que
+`xdg-desktop-portal.service` obtuviera su nombre D-Bus. El primer proceso
+registró un error de registro en el portal y el portapapeles volvió a
+funcionar tras reiniciar el daemon. `Ignoring clipboard without timestamp`
+indica que KDE Connect descartó un clip remoto de conexión con timestamp
+ausente o anterior al local. El acceso de KDE Connect al portapapeles en
+Wayland usa `KSystemClipboard`, por lo que estos avisos por sí solos no
+demuestran la causa del fallo de sincronización.
+
+La unidad solicita el portal principal con `Wants=` y espera su arranque
+mediante `After=`. El portal es `Type=dbus` y systemd marca el arranque como
+completo cuando se registra `org.freedesktop.portal.Desktop`. `Wants=` permite
+que KDE Connect siga disponible si falla el portal. En una prueba con ambos
+servicios detenidos, iniciar solo KDE Connect activó primero el portal y el
+nuevo daemon quedó activo sin repetir el aviso de registro. El 2 de diciembre
+de 2026, Oscar confirmó que la sincronización del portapapeles funcionó tras
+reiniciar Arch, sin intervención manual. El journal de ese arranque mostró
+que el portal estuvo listo antes de iniciar KDE Connect y que el daemon
+arrancó una sola vez, sin avisos de registro en el portal.
+
+Para revertir solo este ajuste de orden, quita `Wants=xdg-desktop-portal.service`
+y deja `After=graphical-session.target`. Aplica el cambio con
+`systemctl --user daemon-reload`.
 
 #### Capturas
 

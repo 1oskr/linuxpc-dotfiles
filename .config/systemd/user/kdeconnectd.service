@@ -1,0 +1,14 @@
+[Unit]
+Description=KDE Connect daemon
+PartOf=hyprland-session.target
+Requisite=graphical-session.target
+Wants=xdg-desktop-portal.service
+After=graphical-session.target xdg-desktop-portal.service
+
+[Service]
+Type=dbus
+BusName=org.kde.kdeconnect
+ExecStart=/usr/bin/kdeconnectd
+
+[Install]
+WantedBy=hyprland-session.target

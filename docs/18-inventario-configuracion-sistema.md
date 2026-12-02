@@ -143,6 +143,7 @@ documentada.
 | `snapper-timeline.timer` y `snapper-cleanup.timer` | Sistema | Snapper | P1-07 |
 | Unidades NVIDIA de suspensión | Sistema | Integración del paquete NVIDIA | Verificado en P1-10 |
 | `hyprland-session.target` | Usuario | Target versionado en `.config/systemd/user`, iniciado y detenido por Hyprland | P1-09 |
+| `kdeconnectd.service` | Usuario | Unidad de `hyprland-session.target` y destino de la activación D-Bus de `org.kde.kdeconnect` | [KDE Connect](05-arch-linux.md#kde-connect) |
 | `matuwall.service` | Usuario | Unidad versionada, habilitada para `hyprland-session.target` | P1-09 |
 | `waybar-hover.service` | Usuario | Unidad versionada; habilitada para `graphical-session.target` | P1-09 |
 | `rclone-gdrive.service` | Usuario | Unidad versionada; monta `gdrive:` en `~/GoogleDrive` durante `hyprland-session.target` | Configuración actual |

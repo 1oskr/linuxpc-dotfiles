@@ -39,6 +39,7 @@ hyprshot
 hyprsunset
 inetutils
 jq
+kdeconnect
 kitty
 less
 libadwaita
